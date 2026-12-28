@@ -3,10 +3,11 @@
  */
 import { Component } from "react";
 
+// Telegram keeps 7px on the left for the tail of its speech bubble. The frame hangs
+// out by that much, so the message has the same gap on both sides.
 const styles = {
-  width: "100%",
-  frameBorder: "0",
-  scrolling: "no",
+  width: "calc(100% + 7px)",
+  marginLeft: "-7px",
   border: "none",
   overflow: "hidden",
 };
@@ -15,8 +16,9 @@ const styles = {
 // above and 10px on the other sides, which would break the gap between sources.
 const neutralDarkStyles = {
   ...styles,
-  width: "calc(100% + 20px)",
-  margin: "-5px -10px -10px",
+  width: "calc(100% + 27px)",
+  marginLeft: undefined,
+  margin: "-5px -10px -10px -17px",
 };
 
 const containerStyles = { overflow: "hidden" };
@@ -102,6 +104,7 @@ class TelegramEmbed extends Component {
     return (
       <div data-sharing-id={container} style={containerStyles}>
         <iframe
+          scrolling="no" // else Safari keeps room for a scrollbar
           title={src}
           loading="lazy"
           ref={(node) => (this.iFrame = node)}

@@ -21,7 +21,7 @@ const BASELINE_OFFSET = 4;
 const BAR_GAP = 2;
 const MIN_BAR_HEIGHT = 2; // a bin with a single event must stay visible
 const MAX_BAR_WIDTH = 48;
-const MIN_TICK_GAP = 64;
+const MIN_TICK_GAP = 72; // the widest label is about 60px in Firefox
 
 export const getBaseline = (dims) => dims.contentHeight - BASELINE_OFFSET;
 
