@@ -19,6 +19,7 @@ const Sources = ({ media, title, theme, language }) => {
       key={`${theme}-${idx}`}
       {...item}
       theme={theme}
+      language={language}
       isRevealed={isRevealed}
       onReveal={() => setIsRevealed(true)}
     />

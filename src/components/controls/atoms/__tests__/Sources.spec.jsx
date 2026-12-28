@@ -26,4 +26,18 @@ describe("<Sources />", () => {
     fireEvent.click(screen.getByRole("button", { name: /graphic content/i }));
     expect(screen.getByRole("link")).toBeInTheDocument();
   });
+
+  it("says where a link leads", () => {
+    const media = [
+      { src: "https://t.me/c/1675223124/55662" },
+      { src: "https://www.youtube.com/watch?v=abc" },
+      { src: "suspilne.media/123" },
+    ];
+    render(<Sources media={media} title="Kharkiv" language="en-US" />);
+    const [channel, video, article] = screen.getAllByRole("link");
+    expect(channel).toHaveTextContent("Open on Telegram");
+    expect(channel).toHaveTextContent("members only");
+    expect(video).toHaveTextContent("Open on YouTube");
+    expect(article).toHaveAttribute("href", "https://suspilne.media/123");
+  });
 });

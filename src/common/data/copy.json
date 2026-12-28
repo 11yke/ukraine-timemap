@@ -118,6 +118,8 @@
     },
     "cardstack": {
       "show_all": "Mostrar las %n fuentes",
+      "open_on": "Abrir en %s",
+      "private_channel": "Canal privado, solo para miembros",
       "close": "Cerrar",
       "date_title": "Fecha incidente",
       "location_title": "Ubicación",
@@ -269,6 +271,8 @@
     },
     "cardstack": {
       "show_all": "Show all %n sources",
+      "open_on": "Open on %s",
+      "private_channel": "Private channel, members only",
       "close": "Close",
       "header": "selected events",
       "timestamp": "Day and time",

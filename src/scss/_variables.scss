@@ -89,6 +89,12 @@ $shadow: var(--shadow);
 $radius: 8px;
 $radius-outer: 12px; // around 4px of padding and an 8px corner
 
+// Posts from X and Telegram come with a 12px corner. They sit 8px from the edge
+// and from each other, so the panel around them has a 20px corner
+$source-gap: 8px;
+$source-radius: 12px;
+$sheet-radius: $source-radius + $source-gap;
+
 // Category colors
 $default: red;
 $alpha: #00ff00;

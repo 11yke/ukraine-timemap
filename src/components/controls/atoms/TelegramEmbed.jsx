@@ -85,6 +85,7 @@ class TelegramEmbed extends Component {
     const { container } = this.props;
     const embedSrc = new URL(src);
     embedSrc.searchParams.append("embed", "1");
+    embedSrc.searchParams.append("userpic", "false");
     if (this.props.isDark) embedSrc.searchParams.append("dark", "1");
 
     return (
