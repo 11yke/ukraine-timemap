@@ -176,7 +176,7 @@
 .leaflet-container {
   // keeps Leaflet's own layers (z-index 400 and up) below the buttons on the map
   isolation: isolate;
-  background: $ground;
+  background: var(--map-tint);
   font-family: $mainfont;
 }
 
@@ -202,10 +202,12 @@
 }
 
 .leaflet-tile-pane {
-  filter: var(--map-filter);
+  // The tint of the container shines through the grey map. A filter would look
+  // the same, but makes the map stutter in Firefox when it is dragged
+  opacity: var(--map-opacity);
 
   .using-satellite & {
-    filter: none;
+    opacity: 1;
   }
 }
 
