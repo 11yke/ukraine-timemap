@@ -1,6 +1,6 @@
 import { marked } from "marked";
 
-const fontSize = window.innerWidth > 1000 ? 14 : 18;
+const fontSize = 16;
 
 const Popup = ({
   content = [],
@@ -9,6 +9,7 @@ const Popup = ({
   onClose,
   title,
   theme = "light",
+  action,
   children,
 }) => (
   <div>
@@ -26,6 +27,7 @@ const Popup = ({
         <button
           onClick={onClose}
           className="side-menu-burg over-white is-active"
+          aria-label="Close"
         >
           <span />
         </button>
@@ -35,6 +37,11 @@ const Popup = ({
         <div key={idx} dangerouslySetInnerHTML={{ __html: marked(t) }} />
       ))}
       {children}
+      {action && (
+        <button className="popup-action" onClick={onClose}>
+          {action}
+        </button>
+      )}
     </div>
   </div>
 );

@@ -21,15 +21,14 @@ const TimelineZoomControls = ({ extent, zoomLevels, dims, onApplyZoom }) => {
     );
     const isActive = zoomIsActive(zoom.duration, extent, max.duration);
     return (
-      <div
+      <button
         className={`zoom-level-button ${isActive ? "active" : ""}`}
-        x="60"
-        y={idx * 15 + 20}
+        aria-pressed={isActive}
         onClick={() => onApplyZoom(zoom)}
         key={idx}
       >
         {zoom.label}
-      </div>
+      </button>
     );
   }
 

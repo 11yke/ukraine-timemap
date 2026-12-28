@@ -3,7 +3,6 @@ import colors from "../../../../common/global";
 import ColoredMarkers from "../../../atoms/ColoredMarkers";
 import Portal from "../../../Portal";
 import {
-  calcClusterOpacity,
   calcClusterSize,
   isLatitude,
   isLongitude,
@@ -12,7 +11,8 @@ import {
   calculateTotalClusterPoints,
 } from "../../../../common/utilities";
 
-const HIGHLIGHT_COLOR = "#E31A1B";
+const HIGHLIGHT_COLOR = "#ff6b5c";
+const RING_WIDTH = 4;
 
 const DefsClusters = () => (
   <defs>
@@ -119,6 +119,8 @@ function Cluster({
           }}
           className="cluster-event-marker"
         />
+        <circle className="cluster-core" r={size - RING_WIDTH} />
+        <text className="cluster-count">{totalEvents}</text>
         {hovered ? renderHover(cluster) : null}
       </g>
     </svg>
@@ -145,16 +147,9 @@ function ClusterEvents({
     strokeWidth: 0,
   };
 
-  function renderHover(txt, circleSize) {
+  function renderHover(circleSize) {
     return (
       <>
-        <text
-          textAnchor="middle"
-          y="3px"
-          style={{ fontWeight: "bold", fill: "black", zIndex: 10000 }}
-        >
-          {txt}
-        </text>
         <circle
           className="event-hover"
           cx="0"
@@ -189,9 +184,9 @@ function ClusterEvents({
                 totalPoints={totalPoints}
                 styles={{
                   ...styles,
-                  fillOpacity: calcClusterOpacity(pointCount, totalPoints),
+                  fillOpacity: 1,
                 }}
-                renderHover={() => renderHover(pointCount, clusterSize)}
+                renderHover={() => renderHover(clusterSize)}
               />
             );
           })}

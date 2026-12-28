@@ -1,5 +1,6 @@
 {
   "es-MX": {
+    "intro_action": "Explorar el mapa",
     "tiles": {
       "default": "Mapa",
       "satellite": "Sat"
@@ -48,6 +49,7 @@
       }
     },
     "toolbar": {
+      "close_panel": "Cerrar panel",
       "title": "Título",
       "filters": "Filtros",
       "explore_by_filter__title": "Explorar por filtros",
@@ -68,6 +70,7 @@
       }
     },
     "timeline": {
+      "toggle": "Mostrar u ocultar la línea de tiempo",
       "zoomLevels": [
         {
           "label": "20 años",
@@ -128,6 +131,7 @@
     }
   },
   "en-US": {
+    "intro_action": "Explore the map",
     "tiles": {
       "default": "Map",
       "satellite": "Sat"
@@ -176,6 +180,7 @@
       }
     },
     "toolbar": {
+      "close_panel": "Close panel",
       "title": "TITLE",
       "panels": {
         "mentions": {
@@ -232,6 +237,7 @@
       }
     },
     "timeline": {
+      "toggle": "Show or hide the timeline",
       "labels_title": "Testimonies",
       "labels": [
         "Testimony Group 00",

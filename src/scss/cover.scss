@@ -3,7 +3,7 @@
   top: -100%;
   left: 0;
   height: 100vh;
-  background-color: black;
+  background-color: $ground;
   width: 100%;
   opacity: 1;
   transition: top 0.4s ease;
@@ -24,9 +24,9 @@
   bottom: 20px;
   left: 0;
   width: 64px;
-  right: 7px;
+  right: 16px;
   left: auto;
-  top: 7px;
+  top: 16px;
   bottom: auto;
   border-radius: 6px;
   overflow: hidden;
@@ -38,14 +38,15 @@
   transition-delay: 0.3s;
 
   &.minimized {
-    top: 78px;
-    right: 7px;
+    top: 96px;
+    right: 16px;
     transition: all 0.6s ease;
     transition-delay: 0s;
     z-index: 10;
 
     @media screen and (max-width: 600px) {
-      top: 145px;
+      top: 152px;
+      right: 8px;
     }
   }
 
@@ -72,7 +73,7 @@
   left: 0;
   // overflow: hidden;
   z-index: -100;
-  background: #000000;
+  background: $ground;
 }
 
 .fullscreen-bg__video {

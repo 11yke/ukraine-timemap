@@ -5,26 +5,25 @@
   position: absolute;
   width: 600px;
   max-width: calc(min(60vw, 100%));
-  color: $darkgrey;
-  background: $offwhite-transparent;
+  color: $offwhite;
+  background: $panel;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  border: 3px solid $offwhite;
-  border-radius: 1px;
-  padding: 20px 15px 15px;
+  padding: 32px;
   box-sizing: border-box;
   font-size: $large;
   transition: opacity 0.5s ease 0.1s, z-index 0.1s ease 0s;
   opacity: 1;
   z-index: $overheader;
-  border: 2px solid $midwhite;
-  border-radius: 6px;
-  box-shadow: 10px -10px 38px rgba(0, 0, 0, 0.3),
-    10px 15px 12px rgba(0, 0, 0, 0.22);
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
 
   &__bg {
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba($ground, 0.64);
     position: fixed;
     top: 0;
     left: 0;
@@ -38,12 +37,9 @@
   }
 
   @media screen and (max-width: 600px) {
-    font-size: 18px;
-    width: 98vw;
+    width: calc(100vw - 16px);
     max-width: none;
-    max-height: 80vh;
-    background: rgba(0, 0, 0, 0.95);
-    overflow: auto;
+    padding: 24px 16px;
     figcaption {
       overflow-wrap: break-word;
       font-size: 0.75rem;
@@ -74,34 +70,55 @@
         margin: 0;
       }
       figcaption {
-        margin-top: 6px;
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 16px;
         text-align: left;
         color: $midwhite;
       }
       img {
-        border-radius: 9px;
+        height: 128px;
+        object-fit: cover;
+        border-radius: 4px;
       }
     }
   }
 
   .side-menu-burg {
     position: absolute;
-    right: 6px;
-    top: 6px;
+    right: 16px;
+    top: 16px;
     &.light {
       &.is-active span:after,
       &.is-active span:before {
-        background: black;
+        background: $offwhite;
       }
     }
   }
 
   &.dark {
-    // background: $black-transparent;
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
+    background: $panel;
+  }
+
+  .popup-action {
+    height: 48px;
+    padding: 0 24px;
+    margin-top: 24px;
+    position: sticky;
+    bottom: 0;
+    border: 0;
+    border-radius: $radius;
+    background: $accent;
+    color: $ground;
+    font: 600 16px/24px $mainfont;
+    cursor: pointer;
+
+    &:hover {
+      background: $offwhite;
+    }
+
     @media screen and (max-width: 600px) {
-      background: rgba(0, 0, 0, 0.9);
+      width: 100%;
     }
   }
 
@@ -134,8 +151,8 @@
     h2 {
       width: 100%;
       margin: 0;
-      text-align: center;
-      margin-top:15px;
+      padding-right: 32px;
+      box-sizing: border-box;
     }
   }
 

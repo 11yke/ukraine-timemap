@@ -17,7 +17,7 @@
     text-align: center;
     height: 40px;
     line-height: 40px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 1px solid $line;
     list-style-type: none;
     box-sizing: border-box;
     &:hover {
@@ -33,7 +33,7 @@
     border: 1px solid;
     box-sizing: border-box;
     text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid $line;
     border-bottom: 0;
   }
 

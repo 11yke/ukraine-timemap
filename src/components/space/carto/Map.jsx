@@ -29,7 +29,11 @@ import {
   isLongitude,
   calculateTotalClusterPoints,
   calcClusterSize,
+  findLabelSpot,
 } from "../../../common/utilities";
+
+const DEFAULT_TILE_ATTRIBUTION =
+  "Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community";
 
 class Map extends Component {
   constructor() {
@@ -56,13 +60,17 @@ class Map extends Component {
     if (this.map === null) {
       this.initializeMap();
       this.initializeTileLayer();
+      this.initializePlaceLabels();
     }
     window.dispatchEvent(new Event("resize"));
   }
 
-  componentDidUpdate(prevProps) {
+  componentDidUpdate(prevProps, prevState) {
     if (prevProps.ui.tile !== this.props.ui.tile && this.map) {
       this.initializeTileLayer();
+    }
+    if (prevState.clusters !== this.state.clusters && this.map) {
+      this.updatePlaceLabels();
     }
   }
 
@@ -105,10 +113,16 @@ class Map extends Component {
           eventPoint.latitude &&
           eventPoint.longitude
         ) {
-          // this.map.setView([eventPoint.latitude, eventPoint.longitude])
-          this.map.setView(
+          const zoom = this.map.getZoom();
+          const center = this.map.project(
             [eventPoint.latitude, eventPoint.longitude],
-            this.map.getZoom(),
+            zoom
+          );
+          // On phones the card covers the lower part of the screen
+          if (window.innerWidth <= 600) center.y += window.innerHeight * 0.3;
+          this.map.setView(
+            this.map.unproject(center, zoom),
+            zoom,
             {
               animate: true,
               pan: {
@@ -129,7 +143,15 @@ class Map extends Component {
       return;
     }
 
-    const url = this.props.ui.tile;
+    const { tile: url, tiles, isUsingSatellite } = this.props.ui;
+    this.map.getPane("tilePane").style.filter =
+      (!isUsingSatellite && tiles.filter) || "";
+
+    this.map.attributionControl.removeAttribution(this.tileAttribution);
+    this.tileAttribution =
+      (!isUsingSatellite && tiles.attribution) || DEFAULT_TILE_ATTRIBUTION;
+    this.map.attributionControl.addAttribution(this.tileAttribution);
+
     /**
      * If a tile layer already exists, we update its url. Otherwise, we create it and add it to the map.
      */
@@ -139,6 +161,73 @@ class Map extends Component {
       this.tileLayer = L.tileLayer(url);
       this.tileLayer.addTo(this.map);
     }
+  }
+
+  /**
+   * City names from the config, for base maps that come without labels (or with
+   * labels in the wrong spelling).
+   */
+  initializePlaceLabels() {
+    const { places } = this.props.app.map;
+    if (!places) return;
+
+    const pane = this.map.createPane("places");
+    pane.style.zIndex = 350;
+    pane.style.pointerEvents = "none";
+
+    this.placeLabels = places.map(({ name, localName, position, zoom }) => {
+      const html = document.createElement("span");
+      html.textContent = name;
+      html.append(
+        Object.assign(document.createElement("small"), {
+          textContent: localName,
+        })
+      );
+      const icon = L.divIcon({ className: "place-label", html, iconSize: null });
+      const options = { icon, pane: "places", interactive: false };
+      return { zoom, marker: L.marker(position, options) };
+    });
+    this.updatePlaceLabels();
+  }
+
+  /**
+   * Puts each city name beside its city, clear of events and of other names.
+   * Names without a free spot are left out until the reader zooms in.
+   */
+  updatePlaceLabels() {
+    if (!this.placeLabels) return;
+
+    const zoom = this.map.getZoom();
+    this.map.getPane("places").classList.toggle("show-local-names", zoom >= 8);
+
+    const { clusters } = this.state;
+    const totalPoints = calculateTotalClusterPoints(clusters);
+    const taken = clusters.map(({ geometry, properties }) => {
+      const [longitude, latitude] = geometry.coordinates;
+      const { x, y } = this.map.latLngToLayerPoint([latitude, longitude]);
+      const radius = properties.cluster
+        ? calcClusterSize(properties.point_count, totalPoints)
+        : this.props.ui.eventRadius;
+      return [x - radius, y - radius, x + radius, y + radius];
+    });
+
+    this.placeLabels.forEach(({ zoom: minZoom, marker }) => {
+      if (zoom < minZoom) {
+        marker.remove();
+        return;
+      }
+      marker.addTo(this.map);
+      const label = marker.getElement();
+      const { offsetWidth, offsetHeight } = label;
+      const { x, y } = this.map.latLngToLayerPoint(marker.getLatLng());
+      const spot = findLabelSpot([x, y], [offsetWidth, offsetHeight], taken);
+      if (!spot) {
+        marker.remove();
+        return;
+      }
+      label.style.margin = `${spot[1] - y}px 0 0 ${spot[0] - x}px`;
+      taken.push(spot);
+    });
   }
 
   initializeMap() {
@@ -152,10 +241,6 @@ class Map extends Component {
       .setMinZoom(mapConfig.minZoom)
       .setMaxZoom(mapConfig.maxZoom)
       .setMaxBounds(mapConfig.maxBounds);
-    // This assumes your map is the constant 'map'
-    map.attributionControl.addAttribution(
-      `Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community`
-    );
 
     // Initialize supercluster index
     this.superclusterIndex = new Supercluster(clusterConfig);
@@ -483,8 +568,17 @@ class Map extends Component {
   renderSelected() {
     const selectedClusters = this.getSelectedClusters();
     const totalMarkers = [];
+    // Events inside a cluster are marked by the ring around that cluster
+    const clusteredIds = new Set(
+      selectedClusters.flatMap((cl) =>
+        this.getClusterChildren(cl.properties.cluster_id).flatMap((location) =>
+          location.events.map((event) => event.id)
+        )
+      )
+    );
 
     this.props.app.selected.forEach((s) => {
+      if (clusteredIds.has(s.id)) return;
       const { latitude, longitude } = s;
       totalMarkers.push({
         latitude,
@@ -594,6 +688,7 @@ function mapStateToProps(state) {
     },
     ui: {
       tile: selectors.getTile(state),
+      tiles: state.ui.tiles,
       isUsingSatellite: selectors.isUsingSatellite(state),
       dom: state.ui.dom,
       narratives: state.ui.style.narratives,

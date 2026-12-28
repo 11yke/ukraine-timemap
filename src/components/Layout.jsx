@@ -22,6 +22,7 @@ import CardStack from "./controls/CardStack";
 import NarrativeControls from "./controls/NarrativeControls";
 
 import colors from "../common/global";
+import copy from "../common/data/copy.json";
 import { binarySearch, insetSourceFrom } from "../common/utilities";
 
 class Dashboard extends Component {
@@ -270,6 +271,7 @@ class Dashboard extends Component {
             localStorage.setItem(localStorageKey, "true");
           }}
           content={app.intro}
+          action={copy[app.language].intro_action}
           styles={styles}
         ></Popup>
       );

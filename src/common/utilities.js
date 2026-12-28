@@ -354,7 +354,36 @@ export function calcClusterSize(pointCount, totalPoints) {
   counts appear larger. */
   //TO-DO: Convert maxSize into a config var
   const maxSize = totalPoints > 60 ? 60 : 35;
-  return Math.min(maxSize, 10 + (pointCount / totalPoints) * 100);
+  return Math.min(maxSize, 14 + (pointCount / totalPoints) * 100);
+}
+
+/**
+ * Finds room for a label around a point: right, left, below or above it, and
+ * further out step by step.
+ *
+ * @param {[number, number]} point x and y of the labelled point
+ * @param {[number, number]} size width and height of the label
+ * @param {number[][]} taken boxes to stay clear of, as [left, top, right, bottom]
+ * @returns {number[] | undefined} the free box, or undefined when all are taken
+ */
+export function findLabelSpot([x, y], [width, height], taken) {
+  return [8, 16, 24, 32, 40, 48, 56]
+    .flatMap((gap) => [
+      [x + gap, y - height / 2],
+      [x - gap - width, y - height / 2],
+      [x - width / 2, y + gap],
+      [x - width / 2, y - gap - height],
+    ])
+    .map(([left, top]) => [left, top, left + width, top + height])
+    .find((box) =>
+      taken.every(
+        (other) =>
+          box[0] >= other[2] ||
+          box[2] <= other[0] ||
+          box[1] >= other[3] ||
+          box[3] <= other[1]
+      )
+    );
 }
 
 export function calculateTotalClusterPoints(clusters) {

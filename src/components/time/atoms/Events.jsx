@@ -15,7 +15,7 @@ import {
 } from "../../../common/utilities";
 import { AVAILABLE_SHAPES } from "../../../common/constants";
 
-const HIGHLIGHT_COLOR = "#E31A1B";
+const HIGHLIGHT_COLOR = "#ff6b5c";
 
 function renderDot(event, styles, props) {
   const colorPercentages = calculateColorPercentages(

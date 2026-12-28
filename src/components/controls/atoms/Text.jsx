@@ -30,7 +30,6 @@ const CardText = ({ title, value, hoverValue = null }) => {
               style={{
                 pointerEvents: `none`,
                 display: `inline-block`,
-                height: `1.1rem`,
                 borderBottom: hoverValue && `1px rgb(235, 68, 62) dashed`,
               }}
             >

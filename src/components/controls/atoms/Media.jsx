@@ -20,7 +20,7 @@ const Media = ({ cardIdx, src, title, graphic }) => {
     return (
       <div>
         <div className={`card-cell media source-graphic ${overlayId}`}>
-          <h4
+          <button
             onClick={() => {
               Array.from(document.querySelectorAll("." + contentId)).map(
                 (o) => (o.style.display = "block")
@@ -35,7 +35,7 @@ const Media = ({ cardIdx, src, title, graphic }) => {
             Graphic content
             <br />
             Click here to show
-          </h4>
+          </button>
         </div>
         <span className={contentId} style={{ display: "none" }}>
           {content}
@@ -114,7 +114,7 @@ const Media = ({ cardIdx, src, title, graphic }) => {
           <div className="card-cell media embedded">
             <TwitterTweet
               tweetId={tweetId}
-              options={{ conversation: "none" }}
+              options={{ conversation: "none", theme: "dark" }}
             />
           </div>
         );

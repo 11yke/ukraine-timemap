@@ -15,6 +15,7 @@ body {
   background: $black;
 
   a {
+    color: $accent;
     text-decoration: none;
 
     &:hover {
@@ -27,9 +28,9 @@ h1 {
 }
 
 h2 {
-  font-size: 1.3rem;
-  font-weight: bold;
-  text-transform: uppercase;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
 }
 
 p {
@@ -102,6 +103,16 @@ p {
   }
 }
 
+button {
+  color: inherit;
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+}
+
 .chart {
   background: #000010;
 }
@@ -141,14 +152,14 @@ Scrollbar
 }
 
 ::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: $offwhite;
+  border-radius: 4px;
+  background: $line;
 }
 
 .scrollbar-black {
   *::-webkit-scrollbar-thumb,
   &::-webkit-scrollbar-thumb {
-    background: $black;
+    background: $line;
   }
 }
 

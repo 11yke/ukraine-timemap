@@ -1,3 +1,6 @@
+// City names and positions: Natural Earth (public domain)
+import places from "./src/common/data/places.json";
+
 const one_day = 1440;
 
 const config = {
@@ -21,6 +24,7 @@ const config = {
         maxZoom: 18,
         minZoom: 4,
         startZoom: 6,
+        places,
         // maxBounds: []
       },
       cluster: { radius: 50, minZoom: 5, maxZoom: 12 },
@@ -61,9 +65,9 @@ const config = {
         },
       },
       intro: [
-        '<div class="two-columns"><div class="two-columns_column"><figure><img style="width: 100%; display:block;" src="https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/ukraine-timemap/cover01-s.jpg" frameborder="0"><figcaption>Image: Vyacheslav Madiyevskyy/Reuters</figcaption></figure></div><div class="two-columns_column"><figure><img style="width: 100%; display:block;" src="https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/ukraine-timemap/cover02-s.jpg" frameborder="0"><figcaption>Image: Järva Teataja/Scanpix Baltics via Reuters</figcaption></figure></div></div>',
         'This map plots out and highlights incidents that have resulted in potential civilian impact or harm since Russia began its invasion of Ukraine. The incidents detailed have been collected by Bellingcat researchers. Included in the map are instances where civilian areas and infrastructure have been damaged or destroyed, where the presence of civilian injuries are visible and/or there is the presence of immobile civilian bodies. Collection for the incidences contained in this map began on February 24, 2022. Users can explore incidents by date and location. We intend this to be a living project that will continue to be updated as long as the conflict persists. For more detailed information about the entries included in this map, please refer to our methodology and explainer article which can be read <a href="https://www.bellingcat.com/news/2022/03/17/hospitals-bombed-and-apartments-destroyed-mapping-incidents-of-civilian-harm-in-ukraine/" >here</a>.',
         '<p><b>Editor\'s note</b>: An error in our archiving system between October 21 and November 7 led to some incidents being published on our TimeMap before they were fully verified. We have fixed this issue and are working to verify all extra incidents.</p>',
+        '<div class="two-columns"><div class="two-columns_column"><figure><img style="width: 100%; display:block;" src="https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/ukraine-timemap/cover01-s.jpg" frameborder="0"><figcaption>Image: Vyacheslav Madiyevskyy/Reuters</figcaption></figure></div><div class="two-columns_column"><figure><img style="width: 100%; display:block;" src="https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/ukraine-timemap/cover02-s.jpg" frameborder="0"><figcaption>Image: Järva Teataja/Scanpix Baltics via Reuters</figcaption></figure></div></div>',
       ],
 
       flags: { isInfopoup: false, isCover: false },
@@ -115,11 +119,11 @@ const config = {
         maxNumOfColors: 9,
         defaultColor: "#dfdfdf",
         colors: [
-          "#7E57C2",
-          "#F57C00",
-          "#FFEB3B",
-          "#D34F73",
-          "#08B2E3",
+          "#f0b43c",
+          "#42a3fd",
+          "#df539f",
+          "#a29015",
+          "#b79cf0",
           "#A1887F",
           "#90A4AE",
           "#E57373",
@@ -138,8 +142,10 @@ const config = {
         eventRadius: 9,
       },
       tiles: {
-        current: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-        default: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        current: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        default: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        attribution: "Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community",
+        filter: "sepia(1) hue-rotate(100deg) saturate(1.6) brightness(0.62)",
         satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
       },
     },

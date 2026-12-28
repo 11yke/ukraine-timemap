@@ -29,9 +29,7 @@ const Checkbox = ({ label, isActive, onClickCheckbox, color, styleProps }) => {
           <div className="checkbox" style={checkboxStyles} />
         </div>
       </button>
-      <label htmlFor={generatedId} style={{ color: color }}>
-        {label}
-      </label>
+      <label htmlFor={generatedId}>{label}</label>
     </div>
   );
 };

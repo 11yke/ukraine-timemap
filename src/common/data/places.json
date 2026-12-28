@@ -1,0 +1,320 @@
+[
+  {
+    "name": "Kyiv",
+    "localName": "Київ",
+    "position": [50.435, 30.515],
+    "zoom": 5
+  },
+  {
+    "name": "Kharkiv",
+    "localName": "Харків",
+    "position": [50.002, 36.248],
+    "zoom": 6
+  },
+  {
+    "name": "Dnipro",
+    "localName": "Дніпро",
+    "position": [48.482, 34.998],
+    "zoom": 6
+  },
+  {
+    "name": "Odesa",
+    "localName": "Одеса",
+    "position": [46.492, 30.708],
+    "zoom": 6
+  },
+  {
+    "name": "Donetsk",
+    "localName": "Донецьк",
+    "position": [48.002, 37.828],
+    "zoom": 6
+  },
+  {
+    "name": "Lviv",
+    "localName": "Львів",
+    "position": [49.835, 24.03],
+    "zoom": 6
+  },
+  {
+    "name": "Zaporizhzhia",
+    "localName": "Запоріжжя",
+    "position": [47.859, 35.175],
+    "zoom": 6
+  },
+  {
+    "name": "Kryvyi Rih",
+    "localName": "Кривий Ріг",
+    "position": [47.928, 33.345],
+    "zoom": 7
+  },
+  {
+    "name": "Mykolaiv",
+    "localName": "Миколаїв",
+    "position": [46.968, 31.984],
+    "zoom": 7
+  },
+  {
+    "name": "Mariupol",
+    "localName": "Маріуполь",
+    "position": [47.096, 37.556],
+    "zoom": 6
+  },
+  {
+    "name": "Luhansk",
+    "localName": "Луганськ",
+    "position": [48.57, 39.334],
+    "zoom": 6
+  },
+  {
+    "name": "Khmelnytskyi",
+    "localName": "Хмельницький",
+    "position": [49.425, 27.002],
+    "zoom": 7
+  },
+  {
+    "name": "Horlivka",
+    "localName": "Горлівка",
+    "position": [48.3, 38.055],
+    "zoom": 7
+  },
+  {
+    "name": "Sevastopol",
+    "localName": "Севастополь",
+    "position": [44.6, 33.465],
+    "zoom": 7
+  },
+  {
+    "name": "Makiivka",
+    "localName": "Макіївка",
+    "position": [48.03, 37.975],
+    "zoom": 7
+  },
+  {
+    "name": "Simferopol",
+    "localName": "Сімферополь",
+    "position": [44.949, 34.099],
+    "zoom": 6
+  },
+  {
+    "name": "Vinnytsia",
+    "localName": "Вінниця",
+    "position": [49.225, 28.482],
+    "zoom": 6
+  },
+  {
+    "name": "Kherson",
+    "localName": "Херсон",
+    "position": [46.633, 32.601],
+    "zoom": 6
+  },
+  {
+    "name": "Poltava",
+    "localName": "Полтава",
+    "position": [49.574, 34.57],
+    "zoom": 6
+  },
+  {
+    "name": "Chernihiv",
+    "localName": "Чернігів",
+    "position": [51.505, 31.302],
+    "zoom": 6
+  },
+  {
+    "name": "Chernivtsi",
+    "localName": "Чернівці",
+    "position": [48.305, 25.922],
+    "zoom": 6
+  },
+  {
+    "name": "Cherkasy",
+    "localName": "Черкаси",
+    "position": [49.435, 32.071],
+    "zoom": 7
+  },
+  {
+    "name": "Sumy",
+    "localName": "Суми",
+    "position": [50.924, 34.781],
+    "zoom": 6
+  },
+  {
+    "name": "Zhytomyr",
+    "localName": "Житомир",
+    "position": [50.246, 28.662],
+    "zoom": 7
+  },
+  {
+    "name": "Rivne",
+    "localName": "Рівне",
+    "position": [50.617, 26.253],
+    "zoom": 6
+  },
+  {
+    "name": "Kropyvnytskyi",
+    "localName": "Кропивницький",
+    "position": [48.504, 32.26],
+    "zoom": 7
+  },
+  {
+    "name": "Ternopil",
+    "localName": "Тернопіль",
+    "position": [49.536, 25.582],
+    "zoom": 7
+  },
+  {
+    "name": "Ivano-Frankivsk",
+    "localName": "Івано-Франківськ",
+    "position": [48.935, 24.709],
+    "zoom": 7
+  },
+  {
+    "name": "Kremenchuk",
+    "localName": "Кременчук",
+    "position": [49.084, 33.43],
+    "zoom": 7
+  },
+  {
+    "name": "Lutsk",
+    "localName": "Луцьк",
+    "position": [50.747, 25.333],
+    "zoom": 7
+  },
+  {
+    "name": "Bila Tserkva",
+    "localName": "Біла Церква",
+    "position": [49.774, 30.131],
+    "zoom": 7
+  },
+  {
+    "name": "Kramatorsk",
+    "localName": "Краматорськ",
+    "position": [48.719, 37.534],
+    "zoom": 7
+  },
+  {
+    "name": "Melitopol",
+    "localName": "Мелітополь",
+    "position": [46.838, 35.377],
+    "zoom": 7
+  },
+  {
+    "name": "Kerch",
+    "localName": "Керч",
+    "position": [45.369, 36.488],
+    "zoom": 7
+  },
+  {
+    "name": "Uzhhorod",
+    "localName": "Ужгород",
+    "position": [48.63, 22.25],
+    "zoom": 7
+  },
+  {
+    "name": "Nikopol",
+    "localName": "Нікополь",
+    "position": [47.567, 34.406],
+    "zoom": 8
+  },
+  {
+    "name": "Lysychansk",
+    "localName": "Лисичанськ",
+    "position": [48.92, 38.427],
+    "zoom": 8
+  },
+  {
+    "name": "Drohobych",
+    "localName": "Дрогобич",
+    "position": [49.344, 23.499],
+    "zoom": 8
+  },
+  {
+    "name": "Berdiansk",
+    "localName": "Бердянськ",
+    "position": [46.757, 36.787],
+    "zoom": 8
+  },
+  {
+    "name": "Nizhyn",
+    "localName": "Ніжин",
+    "position": [51.054, 31.89],
+    "zoom": 8
+  },
+  {
+    "name": "Kamianets-Podilskyi",
+    "localName": "Кам’янець-Подільський",
+    "position": [48.684, 26.581],
+    "zoom": 8
+  },
+  {
+    "name": "Konotop",
+    "localName": "Конотоп",
+    "position": [51.242, 33.209],
+    "zoom": 8
+  },
+  {
+    "name": "Shostka",
+    "localName": "Шостка",
+    "position": [51.873, 33.48],
+    "zoom": 8
+  },
+  {
+    "name": "Brovary",
+    "localName": "Бровари",
+    "position": [50.494, 30.781],
+    "zoom": 8
+  },
+  {
+    "name": "Uman",
+    "localName": "Умань",
+    "position": [48.754, 30.211],
+    "zoom": 8
+  },
+  {
+    "name": "Izmail",
+    "localName": "Ізмаїл",
+    "position": [45.35, 28.837],
+    "zoom": 8
+  },
+  {
+    "name": "Yalta",
+    "localName": "Ялта",
+    "position": [44.499, 34.159],
+    "zoom": 8
+  },
+  {
+    "name": "Kupiansk",
+    "localName": "Куп’янськ",
+    "position": [49.722, 37.598],
+    "zoom": 8
+  },
+  {
+    "name": "Korosten",
+    "localName": "Коростень",
+    "position": [50.95, 28.65],
+    "zoom": 8
+  },
+  {
+    "name": "Kovel",
+    "localName": "Ковель",
+    "position": [51.217, 24.717],
+    "zoom": 8
+  },
+  {
+    "name": "Chornomorsk",
+    "localName": "Чорноморськ",
+    "position": [46.3, 30.667],
+    "zoom": 8
+  },
+  {
+    "name": "Voznesensk",
+    "localName": "Вознесенськ",
+    "position": [47.55, 31.333],
+    "zoom": 8
+  },
+  {
+    "name": "Chornobyl",
+    "localName": "Чорнобиль",
+    "position": [51.389, 30.099],
+    "zoom": 8
+  }
+]

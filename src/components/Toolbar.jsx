@@ -83,12 +83,13 @@ class Toolbar extends Component {
 
   renderClosePanel() {
     return (
-      <div
+      <button
         className="panel-header"
+        aria-label={copy[this.props.language].toolbar.close_panel}
         onClick={() => this.selectTab(this.state._selected)}
       >
         <div className="caret" />
-      </div>
+      </button>
     );
   }
 
@@ -299,9 +300,12 @@ class Toolbar extends Component {
 
     return (
       <div className="toolbar">
-        <div className="toolbar-header" onClick={this.props.methods.onTitle}>
+        <button
+          className="toolbar-header"
+          onClick={this.props.methods.onTitle}
+        >
           <p>{title}</p>
-        </div>
+        </button>
         <div className="toolbar-tabs">
           <TabList>
             {narrativesExist

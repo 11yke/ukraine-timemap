@@ -1,9 +1,9 @@
 .loading-overlay {
-  font-weight: 300;
+  font-weight: 400;
   width: 100%;
   height: 100%;
   position: absolute;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba($ground, 0.92);
   transition: 0.4s ease;
   z-index: $loading-overlay;
   opacity: 1;
@@ -20,8 +20,7 @@
 
     span {
       color: $offwhite;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 16px;
     }
   }
 

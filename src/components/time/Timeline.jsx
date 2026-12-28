@@ -412,6 +412,8 @@ class Timeline extends Component {
             this.onClickArrow();
           }}
           hideInfo={isNarrative}
+          isFolded={this.state.isFolded}
+          toggleLabel={copy[this.props.app.language].timeline.toggle}
           resetTest={resetTest}
           resetClick={() => {
             this.setState({

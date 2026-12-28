@@ -114,7 +114,7 @@ class CardStack extends Component {
         className="card-stack-header"
         onClick={() => this.props.onToggleCardstack()}
       >
-        <button className="side-menu-burg is-active">
+        <button className="side-menu-burg is-active" aria-label="Close">
           <span />
         </button>
         <p className="header-copy top">

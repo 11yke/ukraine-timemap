@@ -31,4 +31,4 @@ export const POLYGON_CLIP_PATH = {
   TRIANGLE: "polygon(50% 0%, 0% 100%, 100% 100%)",
 };
 
-export const DEFAULT_CHECKBOX_COLOR = "#ffffff";
+export const DEFAULT_CHECKBOX_COLOR = "#a0b9a8";

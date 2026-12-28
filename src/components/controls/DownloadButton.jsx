@@ -79,14 +79,14 @@ export class DownloadButton extends Component {
 
     return (
       <div className="download-row">
-        <span
+        <button
           className="download-button"
           key={`download-${format}`}
           onClick={() => this.onDownload(format, domain)}
         >
-          <i className="material-icons">{"download"}</i>
+          <i className="material-icons" aria-hidden="true">{"download"}</i>
           <span className="tab-caption">{textByFormat.label}</span>
-        </span>
+        </button>
        {description}
       </div>
     );

@@ -5,12 +5,11 @@
   right: 0;
   bottom: 0;
   height: auto;
-  background: rgba($black, 0.8);
-  box-shadow: 0 -10px 38px rgba(0, 0, 0, 0.3), 0 15px 12px rgba(0, 0, 0, 0.22);
-  color: white;
+  background: $ground;
+  color: $offwhite;
   transition: transform 0.3s ease;
   z-index: $timeline;
-  border-top: 1px solid black;
+  border-top: 1px solid $line;
 
   &.folded {
     transform: translateY(100%);
@@ -43,13 +42,17 @@
       width: 100%;
       text-align: center;
 
-      p {
-        width: 60px;
+      button {
+        display: block;
+        width: 64px;
         height: 25px;
+        padding: 0;
         margin: 0 auto;
-        background: rgba($black, 0.8);
+        background: $ground;
         margin-top: -25px;
-        border-radius: 6px 6px 0 0;
+        border: 1px solid $line;
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
         cursor: pointer;
 
         &:hover {
@@ -72,59 +75,84 @@
       }
     }
     @media screen and (max-width: 1040px) {
-      .timeline-toggle p {
+      .timeline-toggle button {
         margin: -25px 10px 0 auto;
       }
     }
 
     .timeline-info {
-      width: calc(#{$card-width} - 20px);
+      width: 400px;
       position: absolute;
       bottom: 100%;
-      margin-bottom: 6px;
-      margin-left: 10px;
-      background: rgba($black, 0.8);
-      padding: 9px 15px 11px;
+      margin-bottom: 16px;
+      margin-left: 16px;
+      background: $panel;
+      border: 1px solid $line;
+      padding: 16px;
       box-sizing: border-box;
-      min-height: 20px;
-      border-radius: 6px;
+      border-radius: $radius;
       &.hidden {
         display: none;
       }
       p {
         margin: 0;
-        text-transform: uppercase;
-        font-size: 1.15rem;
+        font-family: $monofont;
+        font-size: 12px;
+        line-height: 24px;
 
         span {
           color: $offwhite;
         }
         &:first-child {
-          text-transform: none;
-          font-size: 1rem;
+          font-family: $mainfont;
+          font-size: 14px;
           color: $midwhite;
           font-weight: 400;
-        }
-        @media screen and (max-width: 600px) {
-          font-size: 1rem;
-          &:nth-child(1) {
-            font-size: 0.875rem;
+
+          span {
+            display: block;
+            font-size: 24px;
+            line-height: 32px;
+            font-weight: 600;
           }
         }
       }
 
-      small.reset-button {
-        float:right;
+      .reset-button {
+        float: right;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: $accent;
+        line-height: 24px;
         cursor: pointer;
-        font-size: 0.75rem;
+        font-family: $mainfont;
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .timeline-notice {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        color: $midwhite;
+
+        i {
+          font-size: 16px;
+          color: $signal;
+        }
       }
 
       // mobile styles
       @media screen and (max-width: 600px) {
-        bottom: 115%;
-        bottom: calc(100% + 25px);
-        width: 96vw;
-        margin: 0 2vw 10px;
+        bottom: calc(100% + 24px);
+        width: calc(100vw - 16px);
+        padding: 8px 16px;
+        margin: 0 8px 8px;
       }
     }
   }
@@ -182,14 +210,15 @@
         cursor: -webkit-grab;
         cursor: -moz-grab;
         line {
-          stroke: rgb(199, 199, 199);
+          stroke: $line;
           shape-rendering: crispEdges;
           opacity: 0.6;
         }
 
         text {
           fill: $midwhite;
-          text-transform: capitalize;
+          font-family: $monofont;
+          font-size: 12px;
 
           @media screen and (max-width: 960px) {
             writing-mode:vertical-lr;
@@ -210,7 +239,7 @@
 
       .yAxis {
         .tick line {
-          stroke: white; // $midwhite;
+          stroke: $line;
           cursor: -webkit-grab;
           cursor: -moz-grab;
         }
@@ -277,7 +306,8 @@
       }
 
       .histogram-readout {
-        font-size: $normal;
+        font-family: $monofont;
+        font-size: 12px;
         fill: $offwhite;
         pointer-events: none;
       }
@@ -349,21 +379,21 @@
   }
 
   .zoom-level-button {
-    padding: 6px 9px;
-    font-size: 0.875rem;
+    padding: 8px;
+    line-height: 16px;
+    font-size: 12px;
     cursor: pointer;
     text-anchor: middle;
-    letter-spacing: 0.05em;
     transition: 0.2s ease;
     color: $midwhite;
-    border-radius: 3px;
+    border-radius: 4px;
     border: 0;
     background-color: transparent;
     font-weight: 600;
     text-align: center;
 
     @media screen and (max-width: 600px) {
-      font-size: 0.65rem;
+      font-size: 12px;
     }
 
     &:hover {

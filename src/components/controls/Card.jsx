@@ -42,31 +42,18 @@ export const generateCardLayout = {
   },
   sourced: ({ event }) => {
     return [
+      [{ kind: "title", value: event.location || event.description || `—` }],
       [
         {
-          kind: "date",
-          title: "Reported Incident Date",
-          value: event.datetime || event.date || ``,
+          kind: "data",
+          title: "Reported date",
+          value: makeNiceDate(event.datetime || event.date || ``),
         },
-        {
-          kind: "text",
-          title: "Location",
-          value: event.location || `—`,
-        },
-        {
-          kind: "text",
-          title: "id",
-          value: event.civId || `—`,
-        },
+        { kind: "data", title: "Incident", value: event.civId || `—` },
       ],
-      [
-        {
-          kind: "text",
-          title: "Summary",
-          value: event.description || ``,
-          scaleFont: 1.1,
-        },
-      ],
+      ...(event.location && event.description
+        ? [[{ kind: "text", value: event.description }]]
+        : []),
       [
         {
           kind: "sources",
@@ -181,6 +168,15 @@ export const Card = ({
         );
       case "text":
         return !isEmptyString(field.value) && <CardText {...field} />;
+      case "title":
+        return <h3 className="card-title">{field.value}</h3>;
+      case "data":
+        return (
+          <div className="card-cell">
+            <h4>{field.title}</h4>
+            <div className="card-data">{field.value}</div>
+          </div>
+        );
       case "date":
         return renderTime(field);
       case "links":

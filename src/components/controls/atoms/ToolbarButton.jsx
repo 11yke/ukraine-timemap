@@ -1,13 +1,16 @@
 export function ToolbarButton({ isActive, iconKey, onClick, label }) {
   return (
-    <div
+    <button
       className={isActive ? "toolbar-tab active" : "toolbar-tab"}
-      key={iconKey}
+      aria-label={label}
+      aria-pressed={!!isActive}
       onClick={onClick}
     >
-      <i className="material-icons">{iconKey}</i>
+      <i className="material-icons" aria-hidden="true">
+        {iconKey}
+      </i>
       <div className="tab-caption">{label}</div>
-    </div>
+    </button>
   );
 }
 

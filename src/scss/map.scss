@@ -169,8 +169,51 @@
   stroke-width: 2;
 }
 
-.leaflet-tile {
-  // filter: brightness(110%) invert(100%) grayscale(800%) contrast(80%);
+.leaflet-container {
+  // keeps Leaflet's own layers (z-index 400 and up) below the buttons on the map
+  isolation: isolate;
+  background: $ground;
+  font-family: $mainfont;
+}
+
+.leaflet-bottom {
+  bottom: calc(#{$timeline-height} + 8px);
+}
+
+.leaflet-control-attribution.leaflet-control {
+  max-width: calc(100vw - 88px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba($ground, 0.8);
+  color: $midwhite;
+
+  a {
+    color: $accent;
+  }
+
+  @media screen and (max-width: 1040px) {
+    margin-right: 72px;
+  }
+}
+
+.place-label {
+  white-space: nowrap;
+  color: $offwhite;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  text-shadow: 0 0 4px $ground, 0 0 4px $ground;
+
+  small {
+    display: none;
+    font-size: 12px;
+    color: $midwhite;
+  }
+
+  .show-local-names & small {
+    display: block;
+  }
 }
 
 /*
@@ -213,6 +256,25 @@
   &.red {
     fill: red;
   }
+}
+
+.cluster-core {
+  pointer-events: all;
+  fill: $ground;
+}
+
+.cluster-event:hover .cluster-core {
+  fill: $active;
+}
+
+.cluster-count {
+  pointer-events: none;
+  fill: $offwhite;
+  font-family: $monofont;
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 
 .narrative-step-arrow {
