@@ -1,0 +1,121 @@
+/*
+ * Phones held sideways, and desktops zoomed in far. The map comes first: the
+ * timeline is slim and carries the count and dates, and an open card uses the
+ * full height next to the map.
+ */
+$low-timeline-height: 112px;
+$low-card-width: 320px;
+
+@media screen and (max-height: 480px) {
+  .toolbar-wrapper .toolbar {
+    top: 8px;
+    left: 8px;
+    right: auto;
+  }
+
+  .toolbar-below {
+    top: 64px;
+    left: 8px;
+  }
+
+  .toolbar-panels {
+    top: 64px;
+    left: 8px;
+    right: auto;
+    width: 320px;
+    max-height: calc(100dvh - 72px);
+  }
+
+  .map-controls {
+    top: 8px;
+    right: 8px;
+    display: flex;
+  }
+
+  #made-with {
+    position: fixed;
+    left: 8px;
+    right: auto;
+    bottom: calc(#{$low-timeline-height} + 4px);
+    max-width: calc(100vw - #{$low-card-width} - 32px);
+    box-sizing: border-box;
+    padding: 0 4px;
+    background: $ground;
+  }
+
+  .leaflet-bottom {
+    bottom: calc(#{$low-timeline-height} + 4px);
+  }
+
+  // shares its line with the credit on the left
+  .leaflet-control-attribution.leaflet-control {
+    max-width: calc(100vw - 456px);
+  }
+
+  // The count and dates move from a box on the map into the last row
+  .timeline-wrapper .timeline-header .timeline-info {
+    bottom: 0;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: auto;
+    height: $control-size;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+
+    // only the number, the dates follow right after it
+    p:first-child {
+      display: flex;
+      font-size: 0;
+
+      span {
+        margin: 0;
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+
+    .reset-button {
+      margin: 0 -8px 0 8px;
+    }
+
+    .timeline-notice {
+      display: none;
+    }
+  }
+
+  .timeline-bottom {
+    padding: 0;
+  }
+
+  .card-stack {
+    top: 8px;
+    left: auto;
+    right: 8px;
+    bottom: auto;
+    width: $low-card-width;
+    max-height: calc(100dvh - 16px);
+    border-radius: $sheet-radius;
+  }
+
+  body:has(.card-stack:not(.folded)) {
+    .map-controls {
+      top: 64px;
+      left: 8px;
+      right: auto;
+    }
+
+    // still read out, as the name of the page
+    .toolbar-title {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    .active-filters {
+      display: none;
+    }
+  }
+}

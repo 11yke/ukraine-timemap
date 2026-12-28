@@ -162,6 +162,9 @@ class Timeline extends Component {
           dims: {
             ...this.props.dimensions,
             width: boundingClient.width,
+            // see lowscreen.scss
+            ...(this.props.features.USE_TIMELINE_HISTOGRAM &&
+              window.innerHeight <= 480 && { contentHeight: 72 }),
           },
         },
         () => {

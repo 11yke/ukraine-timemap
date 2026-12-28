@@ -20,6 +20,7 @@ Every part of the interface uses one of these patterns. Use an existing one befo
 
 ## Behaviour
 
+- On low screens, such as a phone held sideways, the map comes first: a slim timeline that carries the count and dates, and events beside the map (`lowscreen.scss`).
 - Escape closes one thing at a time: a dialog, then a panel, then the selected events.
 - Posts only load for the event that is open.
 - Text has a contrast of at least 7:1 in every theme.

@@ -8,7 +8,6 @@
   background: $ground;
   color: $offwhite;
   transition: transform var(--base) var(--ease);
-  padding-bottom: env(safe-area-inset-bottom);
   z-index: $timeline;
   border-top: 1px solid $line;
 

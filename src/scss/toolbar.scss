@@ -86,7 +86,7 @@
     animation: appear var(--base) var(--ease) both;
 
     @media screen and (max-width: 600px) {
-      top: calc(8px + env(safe-area-inset-top));
+      top: 8px;
       left: 8px;
       right: 8px;
     }
@@ -291,12 +291,12 @@
   }
 
   @media screen and (max-width: 600px) {
-    top: calc(64px + env(safe-area-inset-top));
+    top: 64px;
     left: 8px;
     max-width: calc(100vw - 72px);
 
     // An open card leaves little map to see
-    body:has(.card-stack:not(.folded)) & {
+    body:has(.card-stack:not(.folded)) & .active-filters {
       display: none;
     }
   }
@@ -364,7 +364,7 @@
     position: static;
     padding: 4px 8px;
     border-radius: 4px;
-    background: fade($ground, 0.8);
+    background: $ground;
   }
 }
 
@@ -391,7 +391,7 @@
     visibility 0s;
 
   @media screen and (max-width: 600px) {
-    top: calc(64px + env(safe-area-inset-top));
+    top: 64px;
     left: 8px;
     right: 8px;
     width: auto;
