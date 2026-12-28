@@ -160,6 +160,7 @@ const config = {
       USE_SEARCH: false,
       USE_SITES: false,
       ZOOM_TO_TIMEFRAME_ON_TIMELINE_CLICK: one_day,
+      USE_TIMELINE_HISTOGRAM: true,
       FETCH_EXTERNAL_MEDIA: false,
       USE_MEDIA_CACHE: false,
       GRAPH_NONLOCATED: false,

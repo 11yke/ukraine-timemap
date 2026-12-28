@@ -23,7 +23,10 @@ class TimelineAxis extends Component {
       sndFmt = "";
       // 1yr
     } else if (this.props.extent > 43200) {
-      sndFmt = "%d %b";
+      sndFmt =
+        this.props.isHistogram && this.props.extent > 576000
+          ? "%b %Y" // monthly bars, over 400 days
+          : "%d %b";
       fstFmt = "";
     } else {
       sndFmt = "%d %b";
@@ -62,6 +65,8 @@ class TimelineAxis extends Component {
   }
 
   render() {
+    // Zooming into a bar puts a tick on the very edge: don't cut its label
+    const labelClip = this.props.isHistogram ? undefined : "url(#clip)";
     return (
       <>
         <g
@@ -73,7 +78,7 @@ class TimelineAxis extends Component {
         <g
           ref={this.xAxis1Ref}
           transform={`translate(0, ${this.props.dims.marginTop})`}
-          clipPath="url(#clip)"
+          clipPath={labelClip}
           className="axis xAxis"
         />
       </>

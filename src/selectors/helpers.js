@@ -4,11 +4,13 @@
 
 /**
  * Given an event and a time range,
- * returns true/false if the event falls within timeRange
+ * returns true/false if the event falls within timeRange.
+ * The start is inclusive: events without a time are dated at midnight, so an
+ * exclusive start would drop the whole first day.
  */
 export function isTimeRangedIn(event, timeRange) {
   const eventTime = event.datetime;
-  return timeRange[0] < eventTime && eventTime < timeRange[1];
+  return timeRange[0] <= eventTime && eventTime < timeRange[1];
 }
 
 /**

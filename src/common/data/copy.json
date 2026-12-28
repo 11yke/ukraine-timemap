@@ -103,6 +103,7 @@
         "Otras categorias"
       ],
       "info": "%n eventos ocurridos entre",
+      "histogram_label": "%d: %n eventos registrados",
       "default_categories_label": "Eventos"
     },
     "cardstack": {
@@ -240,6 +241,7 @@
         "Other"
       ],
       "info": "Showing <span>%n events</span> that occurred between",
+      "histogram_label": "%d: %n events recorded",
       "reset": "reset dates",
       "default_categories_label": ""
     },

@@ -21,6 +21,11 @@
     }
   }
 
+  &.histogram .timeline-content .timeline .tick text {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
   &.narrative-mode {
     left: 0;
     transition: left 0.2s ease;
@@ -240,6 +245,41 @@
 
       .timeline-marker {
         fill: none;
+      }
+
+      .histogram-bin {
+        cursor: pointer;
+        outline: none;
+
+        .histogram-hit {
+          fill: transparent;
+        }
+
+        // A light base shines through the bars, which lifts the purple to a
+        // 3:1 contrast with the panel
+        .histogram-base,
+        .histogram-selected {
+          fill: $offwhite;
+        }
+
+        .histogram-bar {
+          opacity: 0.78;
+        }
+
+        &.active .histogram-bar {
+          opacity: 0.6;
+        }
+
+        &:focus-visible .histogram-hit {
+          stroke: $offwhite;
+          stroke-width: 2px;
+        }
+      }
+
+      .histogram-readout {
+        font-size: $normal;
+        fill: $offwhite;
+        pointer-events: none;
       }
 
       .coevent {

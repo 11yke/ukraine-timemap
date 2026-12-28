@@ -19,6 +19,7 @@ The URLs for these endpoints, as well as other configurable settings in your tim
 | MAP_ANCHOR | Geographic coordinates for original map anchor | Array of numbers | No |
 | features.USE_ASSOCIATIONS | Enable / Disable filters | boolean | No |
 | features.USE_SITES | Enable / Disable sites | boolean | No |
+| features.USE_TIMELINE_HISTOGRAM | Draw the timeline as bars (events per month, week or day, depending on the zoom) instead of one dot per event. Ignored when `USE_CATEGORIES` or `GRAPH_NONLOCATED` is on, and while a narrative is open | boolean | Yes |
 
 In this configuration file you'll need to replace the required endpoints with functioning ones. Additionally, you'll want to initialize your application set in `MAP_ANCHOR`, as a (lat, long) pair, which determines the specific location at which the application will center itself on start.
 

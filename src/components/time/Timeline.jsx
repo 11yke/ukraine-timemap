@@ -1,7 +1,7 @@
 import { createRef, Component } from "react";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
-import { scaleTime, timeMinute, timeSecond } from "d3";
+import { scaleTime, timeDay, timeMinute, timeSecond } from "d3";
 import hash from "object-hash";
 
 import { setLoading, setNotLoading, updateTicks } from "../../actions";
@@ -15,6 +15,7 @@ import Handles from "./atoms/Handles";
 import ZoomControls from "./atoms/ZoomControls";
 import Markers from "./atoms/Markers";
 import Events from "./atoms/Events";
+import Histogram, { fitTicks, getBaseline } from "./atoms/Histogram";
 import Categories from "./Categories";
 
 class Timeline extends Component {
@@ -26,6 +27,7 @@ class Timeline extends Component {
     this.getY = this.getY.bind(this);
     this.onApplyZoom = this.onApplyZoom.bind(this);
     this.onSelect = this.onSelect.bind(this);
+    this.onSelectBin = this.onSelectBin.bind(this);
     this.onDragStart = this.onDragStart.bind(this);
     this.onDrag = this.onDrag.bind(this);
     this.onDragEnd = this.onDragEnd.bind(this);
@@ -360,8 +362,21 @@ class Timeline extends Component {
     this.props.methods.onSelect(event);
   }
 
+  /**
+   * Zoom into a bar of the histogram. A single day can't be split any further,
+   * so it opens its events instead.
+   */
+  onSelectBin({ start, end, events }) {
+    if (timeDay.count(start, end) === 0) {
+      this.props.methods.onSelect(events[0]);
+      return;
+    }
+    this.props.actions.updateTicks(15);
+    this.props.methods.onUpdateTimerange([start, end]);
+  }
+
   render() {
-    const { isNarrative, app, domain } = this.props;
+    const { isNarrative, app, domain, features } = this.props;
     const { timeline } = app;
 
     let classes = `timeline-wrapper ${this.state.isFolded ? " folded" : ""}`;
@@ -376,6 +391,16 @@ class Timeline extends Component {
     );
 
     const resetTest = copy[this.props.app.language].timeline.reset;
+
+    // The histogram has a single track, so it can't show categories,
+    // projects or the steps of a narrative
+    const isHistogram =
+      features.USE_TIMELINE_HISTOGRAM &&
+      !features.USE_CATEGORIES &&
+      !features.GRAPH_NONLOCATED &&
+      !isNarrative;
+
+    classes += isHistogram ? " histogram" : "";
 
     return (
       <div className={classes} onKeyDown={this.props.onKeyDown} tabIndex="1">
@@ -403,7 +428,12 @@ class Timeline extends Component {
               <svg ref={this.svgRef} width={dims.width} style={contentHeight}>
                 <Clip dims={dims} />
                 <Axis
-                  ticks={timeline.dimensions.ticks}
+                  ticks={
+                    isHistogram
+                      ? fitTicks(timeline.dimensions.ticks, dims)
+                      : timeline.dimensions.ticks
+                  }
+                  isHistogram={isHistogram}
                   dims={dims}
                   extent={this.getTimeScaleExtent()}
                   transitionDuration={this.state.transitionDuration}
@@ -419,48 +449,68 @@ class Timeline extends Component {
                   onDragEnd={this.onDragEnd}
                   categories={categories}
                   features={this.props.features}
+                  lineY={isHistogram ? getBaseline(dims) : undefined}
                   fallbackLabel={
                     copy[this.props.app.language].timeline
                       .default_categories_label
                   }
                 />
-                <Markers
-                  dims={dims}
-                  selected={this.props.app.selected}
-                  getEventX={(ev) => this.getDatetimeX(ev.datetime)}
-                  getEventY={this.getY}
-                  categories={categories}
-                  transitionDuration={this.state.transitionDuration}
-                  styles={this.props.ui.styles}
-                  features={this.props.features}
-                  eventRadius={this.props.ui.eventRadius}
-                />
-                <Events
-                  events={this.props.domain.events}
-                  projects={this.props.domain.projects}
-                  categories={categories}
-                  styleDatetime={this.styleDatetime}
-                  narrative={this.props.app.narrative}
-                  getDatetimeX={this.getDatetimeX}
-                  getY={this.getY}
-                  getHighlights={(group) => {
-                    if (group === "None") {
-                      return [];
-                    }
-                    return categories.map((c) => c.group === group);
-                  }}
-                  getCategoryColor={this.props.methods.getCategoryColor}
-                  transitionDuration={this.state.transitionDuration}
-                  onSelect={this.onSelect}
-                  dims={dims}
-                  features={this.props.features}
-                  setLoading={this.props.actions.setLoading}
-                  setNotLoading={this.props.actions.setNotLoading}
-                  eventRadius={this.props.ui.eventRadius}
-                  filterColors={this.props.ui.filterColors}
-                  coloringSet={this.props.app.coloringSet}
-                  highlighted={this.props.app.highlighted}
-                />
+                {isHistogram ? (
+                  <Histogram
+                    events={domain.events}
+                    range={timeline.range}
+                    scaleX={this.state.scaleX}
+                    dims={dims}
+                    selected={app.selected}
+                    filterColors={this.props.ui.filterColors}
+                    coloringSet={app.coloringSet}
+                    label={copy[app.language].timeline.histogram_label}
+                    onSelectBin={this.onSelectBin}
+                    onDragStart={this.onDragStart}
+                    onDrag={this.onDrag}
+                    onDragEnd={this.onDragEnd}
+                  />
+                ) : (
+                  <>
+                    <Markers
+                      dims={dims}
+                      selected={this.props.app.selected}
+                      getEventX={(ev) => this.getDatetimeX(ev.datetime)}
+                      getEventY={this.getY}
+                      categories={categories}
+                      transitionDuration={this.state.transitionDuration}
+                      styles={this.props.ui.styles}
+                      features={this.props.features}
+                      eventRadius={this.props.ui.eventRadius}
+                    />
+                    <Events
+                      events={this.props.domain.events}
+                      projects={this.props.domain.projects}
+                      categories={categories}
+                      styleDatetime={this.styleDatetime}
+                      narrative={this.props.app.narrative}
+                      getDatetimeX={this.getDatetimeX}
+                      getY={this.getY}
+                      getHighlights={(group) => {
+                        if (group === "None") {
+                          return [];
+                        }
+                        return categories.map((c) => c.group === group);
+                      }}
+                      getCategoryColor={this.props.methods.getCategoryColor}
+                      transitionDuration={this.state.transitionDuration}
+                      onSelect={this.onSelect}
+                      dims={dims}
+                      features={this.props.features}
+                      setLoading={this.props.actions.setLoading}
+                      setNotLoading={this.props.actions.setNotLoading}
+                      eventRadius={this.props.ui.eventRadius}
+                      filterColors={this.props.ui.filterColors}
+                      coloringSet={this.props.app.coloringSet}
+                      highlighted={this.props.app.highlighted}
+                    />
+                  </>
+                )}
               </svg>
             </div>
 
