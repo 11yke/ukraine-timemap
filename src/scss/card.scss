@@ -7,7 +7,6 @@
   color: $offwhite;
   list-style-type: none;
   text-align: left;
-  max-width: $card-width;
 
   & + .event-card {
     border-top: 1px solid $line;
@@ -325,15 +324,22 @@
 // Every source keeps the same distance to the edge and to the next one
 .card-sources {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: $source-gap;
-  padding: 0 $source-gap $source-gap;
+  // The scrollbar counts as part of the gap on the right, so both sides match
+  grid-template-columns:
+    $source-gap minmax(0, 1fr)
+    max(0px, calc(#{$source-gap} - (100cqw - 100%)));
+  row-gap: $source-gap;
+  padding-bottom: $source-gap;
+
+  > * {
+    grid-column: 2;
+  }
 
   // Plain pictures bring no frame of their own: they run edge to edge
   > img.media,
   > video.media {
-    width: calc(100% + #{$source-gap * 2});
-    margin-inline: -$source-gap;
+    grid-column: 1 / -1;
+    width: 100%;
     border-radius: 0;
   }
 }

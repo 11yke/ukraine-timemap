@@ -148,23 +148,26 @@ a {
 Scrollbar
 */
 
-::-webkit-scrollbar {
-  width: 6px;
-}
+// touch screens keep their own scroll indicators, which take no room
+@media (hover: hover) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
 
-::-webkit-scrollbar-track {
-  background: none;
-}
+  ::-webkit-scrollbar-track {
+    background: none;
+  }
 
-::-webkit-scrollbar-thumb {
-  border-radius: 4px;
-  background: $line;
-}
-
-.scrollbar-black {
-  *::-webkit-scrollbar-thumb,
-  &::-webkit-scrollbar-thumb {
+  ::-webkit-scrollbar-thumb {
+    border-radius: 4px;
     background: $line;
+  }
+
+  .scrollbar-black {
+    *::-webkit-scrollbar-thumb,
+    &::-webkit-scrollbar-thumb {
+      background: $line;
+    }
   }
 }
 

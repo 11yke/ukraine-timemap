@@ -21,6 +21,8 @@
   background: $panel;
   box-sizing: border-box;
   border-radius: $sheet-radius;
+  // lets the sources measure how much room the scrollbar takes
+  container-type: inline-size;
 
   @media screen and (max-width: 600px) {
     // a sheet over the lower part, so the place stays visible on the map
@@ -30,7 +32,6 @@
     bottom: 0;
     width: 100%;
     max-height: 64dvh;
-    padding-bottom: env(safe-area-inset-bottom);
     border-radius: $sheet-radius $sheet-radius 0 0;
     animation-name: sheet;
   }
@@ -53,7 +54,6 @@
 
   .card-stack-content {
     flex: 1;
-    max-width: $card-width;
     overflow: auto;
     display: block;
     width: 100%;
