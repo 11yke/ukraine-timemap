@@ -32,6 +32,8 @@ class Timeline extends Component {
     this.onDrag = this.onDrag.bind(this);
     this.onDragEnd = this.onDragEnd.bind(this);
     this.svgRef = createRef();
+    // The full range, also when a shared link then narrows it
+    this.initialTimeRange = props.app.timeline.range;
     this.state = {
       isFolded:
         searchParams.has("timeline") &&
@@ -50,14 +52,12 @@ class Timeline extends Component {
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
-    if (hash(nextProps) !== hash(this.props)) {
+    const { range } = nextProps.app.timeline;
+    if (range !== this.props.app.timeline.range || !this.state.scaleX) {
       this.setState({
-        timerange: nextProps.app.timeline.range,
+        timerange: range,
         scaleX: this.makeScaleX(),
       });
-      if(this?.initialTimeRange == null) {
-        this.initialTimeRange = nextProps.app.timeline.range;
-      }
     }
 
     if (

@@ -349,7 +349,7 @@ export function selectTypeFromPathWithPoster(path, poster) {
 }
 
 export function isIdentical(obj1, obj2) {
-  return hash(obj1) === hash(obj2);
+  return obj1 === obj2 || hash(obj1) === hash(obj2);
 }
 
 export function calcOpacity(num) {
