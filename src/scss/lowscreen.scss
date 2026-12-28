@@ -114,8 +114,11 @@ $low-card-width: 320px;
       clip-path: inset(50%);
     }
 
-    .active-filters {
-      display: none;
+    // The card reaches over the end of the timeline and has its own count
+    .active-filters,
+    .timeline-info,
+    .histogram-readout {
+      visibility: hidden;
     }
   }
 }
