@@ -11,7 +11,15 @@ const styles = {
   overflow: "hidden",
 };
 
-const containerStyles = {};
+// Telegram's own dark is navy. Its "tme" mode is a neutral dark, but it adds 5px
+// above and 10px on the other sides, which would break the gap between sources.
+const neutralDarkStyles = {
+  ...styles,
+  width: "calc(100% + 20px)",
+  margin: "-5px -10px -10px",
+};
+
+const containerStyles = { overflow: "hidden" };
 
 /**
  * Simple Component for Telegram embedding
@@ -86,7 +94,10 @@ class TelegramEmbed extends Component {
     const embedSrc = new URL(src);
     embedSrc.searchParams.append("embed", "1");
     embedSrc.searchParams.append("userpic", "false");
-    if (this.props.isDark) embedSrc.searchParams.append("dark", "1");
+    if (this.props.isDark) {
+      embedSrc.searchParams.append("dark", "1");
+      embedSrc.searchParams.append("mode", "tme");
+    }
 
     return (
       <div data-sharing-id={container} style={containerStyles}>
@@ -99,7 +110,7 @@ class TelegramEmbed extends Component {
           id={
             "telegram-post" + this.urlObj.pathname.replace(/[^a-z0-9_]/gi, "-")
           }
-          style={styles}
+          style={this.props.isDark ? neutralDarkStyles : styles}
         />
       </div>
     );
