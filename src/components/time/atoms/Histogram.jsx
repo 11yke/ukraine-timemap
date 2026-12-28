@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   drag as d3Drag,
   max,
+  pairs,
   scaleLinear,
   select,
   timeDay,
@@ -20,13 +21,26 @@ const BASELINE_OFFSET = 4;
 const BAR_GAP = 2;
 const MIN_BAR_HEIGHT = 2; // a bin with a single event must stay visible
 const MAX_BAR_WIDTH = 48;
-const MIN_TICK_WIDTH = 72;
+const MIN_TICK_GAP = 64;
 
 export const getBaseline = (dims) => dims.contentHeight - BASELINE_OFFSET;
 
-/** As many ticks as fit with horizontal labels, which leaves room for the readout */
-export const fitTicks = (ticks, dims) =>
-  Math.max(2, Math.min(ticks, Math.floor(dims.width / MIN_TICK_WIDTH)));
+/**
+ * The most ticks whose labels don't touch. D3 takes the number as a hint and may
+ * draw many more, so this looks at the ticks it really draws.
+ */
+export const fitTicks = (ticks, scaleX) => {
+  const collide = (count) =>
+    pairs(
+      // a label on the left edge starts at its tick instead of being centred
+      scaleX
+        .ticks(count)
+        .map(scaleX)
+        .map((x) => (x < 32 ? x + 24 : x))
+    ).some(([a, b]) => b - a < MIN_TICK_GAP);
+  while (ticks > 1 && collide(ticks)) ticks--;
+  return ticks;
+};
 
 /** Months for multi-year ranges, weeks up to about a year, days up to two months. */
 export function getBinInterval([start, end]) {

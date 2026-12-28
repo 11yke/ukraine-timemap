@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { scaleTime } from "d3";
 import { vi } from "vitest";
-import Histogram, { binEvents, formatBin } from "../Histogram";
+import Histogram, { binEvents, fitTicks, formatBin } from "../Histogram";
 import { isTimeRangedIn } from "../../../../selectors/helpers";
 
 const event = (id, ...date) => ({
@@ -45,6 +45,19 @@ describe("binEvents", () => {
     const { start, end, events: inBin } = binEvents(events, years)[1];
     const visible = events.filter((e) => isTimeRangedIn(e, [start, end]));
     expect(visible).toEqual(inBin);
+  });
+});
+
+describe("fitTicks", () => {
+  it.each([320, 700, 1024, 1440])("keeps labels apart at %ipx", (width) => {
+    const scaleX = scaleTime()
+      .domain([new Date(2022, 2, 1), new Date(2022, 2, 31, 23, 59)])
+      .range([0, width]);
+    const drawn = scaleX.ticks(fitTicks(10, scaleX)).map(scaleX);
+    expect(drawn.length).toBeGreaterThan(1);
+    drawn.slice(1).forEach((x, i) => {
+      expect(x - drawn[i]).toBeGreaterThanOrEqual(64);
+    });
   });
 });
 

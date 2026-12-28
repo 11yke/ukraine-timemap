@@ -437,8 +437,8 @@ class Timeline extends Component {
                 <Clip dims={dims} />
                 <Axis
                   ticks={
-                    isHistogram
-                      ? fitTicks(timeline.dimensions.ticks, dims)
+                    isHistogram && this.state.scaleX
+                      ? fitTicks(timeline.dimensions.ticks, this.state.scaleX)
                       : timeline.dimensions.ticks
                   }
                   isHistogram={isHistogram}
