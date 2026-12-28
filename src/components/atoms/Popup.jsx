@@ -8,6 +8,7 @@ const Popup = ({
   onClose,
   title,
   action,
+  className = "",
   children,
 }) => {
   const dialogRef = useRef(null);
@@ -26,7 +27,7 @@ const Popup = ({
   return (
     <dialog
       ref={dialogRef}
-      className="infopopup"
+      className={`infopopup ${className}`}
       style={styles}
       tabIndex={-1}
       aria-label={title}
@@ -39,13 +40,15 @@ const Popup = ({
         if (event.target === dialogRef.current) onClose();
       }}
     >
-      <div className="infopopup-content">
+      <div className="popup-header">
+        <h2>{title}</h2>
         <button
           onClick={onClose}
           className="side-menu-burg is-active"
           aria-label="Close"
         />
-        <h2>{title}</h2>
+      </div>
+      <div className="infopopup-content">
         {content.map((t, idx) => (
           <div key={idx} dangerouslySetInnerHTML={{ __html: marked(t) }} />
         ))}

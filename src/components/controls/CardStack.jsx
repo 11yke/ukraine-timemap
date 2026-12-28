@@ -76,8 +76,9 @@ class CardStack extends Component {
 
       return (
         <Card
-          key={idx}
+          key={event.id || idx}
           cardIdx={idx}
+          isCollapsible={!this.props.narrative && events.length > 1}
           content={content}
           language={this.props.language}
           theme={this.props.theme}
@@ -107,20 +108,18 @@ class CardStack extends Component {
   }
 
   renderCardStackHeader() {
-    const headerLang = copy[this.props.language].cardstack.header;
+    const { header: headerLang, close } = copy[this.props.language].cardstack;
 
     return (
-      <div
-        id="card-stack-header"
-        className="card-stack-header"
-        onClick={() => this.props.onToggleCardstack()}
-      >
-        <button className="side-menu-burg is-active" aria-label="Close">
-          <span />
-        </button>
+      <div id="card-stack-header" className="card-stack-header">
         <p className="header-copy top">
           {`${this.props.selected.length} ${headerLang}`}
         </p>
+        <button
+          className="side-menu-burg is-active"
+          aria-label={close}
+          onClick={() => this.props.onToggleCardstack()}
+        />
       </div>
     );
   }

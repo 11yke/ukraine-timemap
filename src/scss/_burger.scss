@@ -1,48 +1,22 @@
-// Burger transition
+// The close button of every panel, card and dialog
 .side-menu-burg {
-  margin: 0;
-  appearance: none;
-  box-shadow: none;
-  border-radius: 50%;
-  border: 0;
-  cursor: pointer;
-  background: none;
-  position: relative;
-  width: 18px;
-  height: 18px;
-  padding: 13px;
-  box-sizing: content-box;
+  @include icon-control;
 
-  &:before,
-  &:after {
-    content: " ";
-    position: absolute;
-    right: 50%;
-    right: calc(50% - 1px);
-    top: 13px;
-    width: 2px;
-    height: 18px;
-    background-color: $midwhite;
-  }
-  &:before {
+  &::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px,
+      linear-gradient(currentColor, currentColor) center / 2px 100%;
+    background-repeat: no-repeat;
     transform: rotate(45deg);
+    transition: transform var(--base) var(--ease);
   }
-  &:after {
-    transform: rotate(-45deg);
-  }
-  transition: transform var(--base) var(--ease);
 
-  &:hover {
-    transform: rotate(90deg);
-
-    &:before,
-    &:after {
-      background-color: $offwhite;
+  @media (hover: hover) {
+    &:hover::before {
+      transform: rotate(135deg);
     }
-  }
-
-  &:active {
-    transform: rotate(90deg) scale(0.88);
   }
 
   &.hidden {

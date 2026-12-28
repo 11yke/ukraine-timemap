@@ -1,317 +1,136 @@
-.cover-container {
-  position: absolute;
-  top: -100%;
-  left: 0;
-  height: 100vh;
-  background-color: $ground;
-  width: 100%;
-  opacity: 1;
-  transition: top 0.4s ease;
-  z-index: 2;
-  overflow-y: auto;
-  overflow-x: hidden;
-  color: $offwhite;
+// The page about the data: an index beside the text
+.infopopup.cover {
+  width: min(960px, 100vw - 32px);
 
-  &.showing {
-    top: 0;
-    left: 0;
-    z-index: $loading-overlay + 1;
+  @media screen and (max-width: 600px) {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
   }
 }
 
-.cover-header {
-  position: fixed;
-  bottom: 20px;
-  left: 0;
-  width: 64px;
-  right: 16px;
-  left: auto;
-  top: 16px;
-  bottom: auto;
-  border-radius: 6px;
-  overflow: hidden;
-  max-width: initial;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  transition: all 0.6s ease;
-  transition-delay: 0.3s;
+.cover-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 640px);
+  justify-content: space-between;
+  gap: 24px;
 
-  .cover-logo-container {
-    display: block;
+  @media screen and (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cover-index {
+  align-self: start;
+
+  @media screen and (min-width: 801px) {
+    position: sticky;
+    top: 80px;
+  }
+
+  summary {
+    padding: 8px 0;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 24px;
+    cursor: pointer;
+
+    @media screen and (min-width: 801px) {
+      padding: 2px 0;
+      list-style: none;
+    }
+  }
+
+  ol {
+    margin: 0 -12px;
     padding: 0;
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
+    list-style: none;
+  }
+
+  button {
+    @include control;
+    width: 100%;
+    min-height: $control-size;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: $radius;
+    font: 400 14px/20px $mainfont;
+    text-align: left;
+  }
+}
+
+.cover-content {
+  min-width: 0;
+
+  .md-container {
+    overflow-wrap: break-word;
+    scroll-margin-top: 80px;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:not(:first-child) h2 {
+      margin-top: 32px;
+    }
+  }
+
+  small {
+    font-size: 14px;
+    line-height: 20px;
+    vertical-align: baseline;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  .hero {
+    display: grid;
+    gap: 8px;
+    margin: 24px 0;
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cell {
+      @include control($raised);
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      min-height: $control-size;
+      padding: 8px 16px;
+      border-radius: $radius;
+      text-align: center;
+      text-decoration: none;
     }
   }
 }
 
 .fullscreen-bg {
-  &.hidden {
-    top: -100%;
-  }
-
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  // overflow: hidden;
-  z-index: -100;
-  background: $ground;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
 }
 
 .fullscreen-bg__video {
-  position: relative;
-  top: 0;
-  left: -25vw;
-  width: 150vw;
-  height: 100vh;
-  -webkit-filter: contrast(70%) brightness(70%) grayscale(100%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: contrast(70%) brightness(70%) grayscale(100%);
-
-  @media only screen and (max-width: 992px) {
-    display: none;
-  }
-}
-
-.default-cover-container {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cover-container {
-  font-size: 12pt;
-  display: flex;
-  flex-direction: column;
-  max-height: 100%;
-
-  hr,
-  br {
-    width: 100%;
-  }
-
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: space-around;
-    position: fixed;
-    left: 0;
-    background-color: $offwhite;
-    margin-top: 60px;
-    min-height: calc(100% - 280px);
-    max-height: calc(100% - 280px);
-    min-width: 19%;
-    max-width: 19%;
-    color: $on-accent;
-
-    .il-video-pill {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      flex: 1;
-      background-color: transparent;
-      border-bottom: 5px solid black;
-      transition: all 0.4s ease;
-
-      &.explore {
-        background-color: $yellow;
-      }
-
-      &.videos {
-        background-color: blue;
-      }
-
-      &:hover {
-        cursor: pointer;
-        background-color: $darkwhite;
-        color: $offwhite;
-      }
-    }
-  }
-
-  .hero {
-    min-width: 100%;
-    margin: 20px 0 40px;
-    display: flex;
-    flex-direction: column;
-
-    .row {
-      display: flex;
-      flex: 1;
-      flex-direction: row;
-
-      justify-content: space-around;
-
-      &.vertical {
-        flex-direction: column;
-      }
-
-      .cell {
-        border: 1px solid white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        flex: 1;
-        background-color: $darkgrey;
-        padding: 10px 0;
-        transition: all 0.4s ease;
-        letter-spacing: 2px;
-        min-height: 40px;
-
-        &.small {
-          letter-spacing: inherit;
-          font-size: 10pt;
-        }
-
-        &.plain {
-          min-height: 10px;
-          background-color: $ground;
-          letter-spacing: 1px;
-        }
-
-        &.yellow {
-          color: $offwhite;
-          background-color: $yellow;
-        }
-
-        &:hover {
-          cursor: pointer;
-          background-color: $offwhite;
-          color: $yellow;
-          border-color: $yellow;
-        }
-      }
-    }
-  }
-
-  .cover-content {
-    flex-direction: column;
-    max-width: 600px;
-    margin: 0 auto;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-bottom: 2em;
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5 {
-      text-align: center;
-    }
-    h2 {
-      margin: 75px 0 15px;
-    }
-
-    h1 {
-      margin-bottom: -15px;
-      margin-top: 30px;
-    }
-
-    h5 {
-      margin-top: -15px;
-    }
-
-    .md-container {
-      width: 100%;
-      overflow-wrap: break-word;
-      // white-space: pre-line;
-
-      ul {
-        list-style: none;
-      }
-
-      li::before {
-        content: "* ";
-      }
-
-      p {
-        text-align: justify;
-        font-size: 1.2rem;
-        line-height: 1.65em;
-      }
-    }
-
-    // mobile styles, remove overlay buttons
-    @media only screen and (max-width: 1200px) {
-      font-size: 22pt !important;
-      max-width: 100vw;
-      padding: 0 40px 80px 40px;
-      margin-bottom: 0;
-    }
-
-    .verify-tabs {
-      background-color: $yellow;
-      color: $on-accent;
-      display: flex;
-      flex-direction: column;
-
-      .v-tab {
-        display: flex;
-        margin: auto;
-        justify-content: center;
-        align-content: center;
-        flex: 1;
-      }
-    }
-
-    .il-cover-verification-container {
-      display: flex;
-      flex-direction: column;
-
-      .il-cover-verification {
-        .il-video {
-          border-radius: 1em;
-          background-color: rgba(240, 240, 240, 0.5);
-        }
-      }
-    }
-  }
-
-  _::-webkit-full-page-media,
-  _:future,
-  :root .cover-content {
-    max-width: auto;
-  }
-}
-
-.cover-footer {
-  &.disabled {
-    display: none;
-  }
-
-  position: fixed;
-  bottom: 0;
-  min-height: 150px;
-  min-width: 100%;
-  padding: 10px;
-  background-color: $ground;
-  display: flex;
-  justify-content: center;
-
-  .il-cover-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 300px;
-    max-height: 80px;
-    margin-top: 30px;
-    background-color: $offwhite;
-    color: $on-accent;
-    transition: all 0.3s ease;
-
-    &:hover {
-      cursor: pointer;
-      background-color: $midwhite;
-      color: $on-accent;
-    }
-  }
 }

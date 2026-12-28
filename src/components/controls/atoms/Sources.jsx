@@ -51,7 +51,7 @@ const Sources = ({ media, title, theme, language }) => {
         {isOpen && (
           <div className="sources-dialog-content">
             <div className="sources-dialog-header">
-              <h3 className="card-title">{title}</h3>
+              <h2>{title}</h2>
               <button
                 className="side-menu-burg is-active"
                 aria-label={close}

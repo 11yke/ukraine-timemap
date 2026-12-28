@@ -2,7 +2,7 @@ import { DownloadButton } from "./DownloadButton";
 
 const DownloadPanel = ({ language, title, description, domain }) => {
   return (
-    <div className="react-innertabpanel">
+    <div>
       <div className="sticky-header">
         <h2>{title}</h2>
       </div>
@@ -12,10 +12,11 @@ const DownloadPanel = ({ language, title, description, domain }) => {
           __html: description,
         }}
       />
-      <hr />
-      <DownloadButton language={language} domain={domain} format="api" />
-      <DownloadButton language={language} domain={domain} format="csv" />
-      <DownloadButton language={language} domain={domain} format="json" />
+      <div className="download-rows">
+        <DownloadButton language={language} domain={domain} format="csv" />
+        <DownloadButton language={language} domain={domain} format="json" />
+        <DownloadButton language={language} domain={domain} format="api" />
+      </div>
     </div>
   );
 };

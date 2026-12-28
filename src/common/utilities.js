@@ -19,6 +19,26 @@ export function getPathLeaf(path) {
   return splitPath[splitPath.length - 1];
 }
 
+/** The name of a filter, which can have a slash in it ("Roads/Highways") */
+export function getFilterLabel(filters, key) {
+  const filter = filters.find((f) => createFilterPathString(f) === key);
+  return filter ? filter.filter_paths.slice(-1)[0] : getPathLeaf(key);
+}
+
+/** In how many events each filter, or group of filters, occurs */
+export function countEventsByFilter(events) {
+  const counts = {};
+  events.forEach((event) => {
+    const keys = event.associations.flatMap(({ filter_paths: path = [] }) =>
+      path.map((_, idx) => path.slice(0, idx + 1).join("/"))
+    );
+    new Set(keys).forEach((key) => {
+      counts[key] = (counts[key] || 0) + 1;
+    });
+  });
+  return counts;
+}
+
 export function calcDatetime(date, time) {
   if (!time) time = "00:00";
   const dt = dayjs(`${date} ${time}`, `${DATE_FMT} ${TIME_FMT}`);

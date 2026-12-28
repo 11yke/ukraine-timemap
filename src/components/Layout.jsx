@@ -11,7 +11,6 @@ import Notification from "./Notification";
 import TemplateCover from "./TemplateCover";
 
 import Popup from "./atoms/Popup";
-import StaticPage from "./atoms/StaticPage";
 import MediaOverlay from "./atoms/Media";
 import LoadingOverlay from "./atoms/Loading";
 
@@ -37,6 +36,7 @@ class Dashboard extends Component {
     this.getCategoryColor = this.getCategoryColor.bind(this);
     this.findEventIdx = this.findEventIdx.bind(this);
     this.onKeyDown = this.onKeyDown.bind(this);
+    this.onEscape = this.onEscape.bind(this);
     this.selectNarrativeStep = this.selectNarrativeStep.bind(this);
   }
 
@@ -52,6 +52,20 @@ class Dashboard extends Component {
     // NOTE: hack to get the timeline to always show. Not entirely sure why
     // this is necessary.
     window.dispatchEvent(new Event("resize"));
+    window.addEventListener("keydown", this.onEscape);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("keydown", this.onEscape);
+  }
+
+  onEscape(event) {
+    // an open dialog or panel closes first
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    if (document.querySelector("dialog[open]")) return;
+    const { associations, selected } = this.props.app;
+    if (selected.length > 0 && !associations.narrative)
+      this.props.actions.updateSelected([]);
   }
 
   handleHighlight(highlighted) {
@@ -291,9 +305,14 @@ class Dashboard extends Component {
     const { actions, app, domain, timeline, features } = this.props;
 
     const popupStyles = {};
+    const { load_error: loadError, retry } = copy[app.language];
+    const hasFailed =
+      !app.flags.isFetchingDomain &&
+      domain.events.length === 0 &&
+      domain.notifications.some(({ type }) => type === "error");
 
     return (
-      <div>
+      <main>
         {
           <Toolbar
             isNarrative={!!app.associations.narrative}
@@ -392,17 +411,30 @@ class Dashboard extends Component {
           ui={app.flags.isFetchingDomain}
           language={app.language}
         />
-        {features.USE_COVER && (
-          <StaticPage showing={app.flags.isCover}>
-            {/* enable USE_COVER in config.js features, and customise your header */}
-            {/* pass 'actions.toggleCover' as a prop to your custom header */}
-            <TemplateCover
-              showing={app.flags.isCover}
-              showAppHandler={actions.toggleCover}
-            />
-          </StaticPage>
+        {hasFailed && (
+          <div className="load-error" role="alert">
+            <p>{loadError}</p>
+            <button
+              className="popup-action"
+              onClick={() => window.location.reload()}
+            >
+              {retry}
+            </button>
+          </div>
         )}
-      </div>
+        {/* enable USE_COVER in config.js features, and customise your cover */}
+        {features.USE_COVER && (
+          <Popup
+            className="cover"
+            title={app.cover.title}
+            action={app.cover.exploreButton}
+            isOpen={app.flags.isCover}
+            onClose={actions.toggleCover}
+          >
+            <TemplateCover />
+          </Popup>
+        )}
+      </main>
     );
   }
 }

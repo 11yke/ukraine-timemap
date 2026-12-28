@@ -3,7 +3,9 @@
     "intro_action": "Explorar el mapa",
     "tiles": {
       "default": "Mapa",
-      "satellite": "Sat"
+      "satellite": "Satélite",
+      "zoom_in": "Acercar",
+      "zoom_out": "Alejar"
     },
     "loading": "Cargando...",
     "legend": {
@@ -72,7 +74,10 @@
           "title": "Directorio de etiquetas",
           "placeholder": "Búsqueda"
         }
-      }
+      },
+      "about": "Acerca de y metodología",
+      "remove_filter": "Quitar filtro: %s",
+      "clear_filters": "Quitar todos"
     },
     "timeline": {
       "earlier": "Antes",
@@ -114,7 +119,8 @@
       ],
       "info": "<span>%n eventos</span> registrados entre",
       "histogram_label": "%d: %n eventos registrados",
-      "default_categories_label": "Eventos"
+      "default_categories_label": "Eventos",
+      "zoom": "Periodo visible"
     },
     "cardstack": {
       "show_all": "Mostrar las %n fuentes",
@@ -138,14 +144,23 @@
       "communication": "Comunicación",
       "transmitter": "Transmisor",
       "receiver": "Receptor",
-      "warning": "(!) HECHOS CUESTIONADOS"
-    }
+      "warning": "(!) HECHOS CUESTIONADOS",
+      "count": {
+        "source": "%n fuente",
+        "sources": "%n fuentes"
+      }
+    },
+    "contents": "Contenido",
+    "load_error": "No se pudieron cargar los incidentes. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar"
   },
   "en-US": {
     "intro_action": "Explore the map",
     "tiles": {
       "default": "Map",
-      "satellite": "Sat"
+      "satellite": "Satellite",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out"
     },
     "loading": "Loading...",
     "legend": {
@@ -238,7 +253,7 @@
           "formats": {
             "api": {
               "label": "API",
-              "description": "An API endpoint where you can always fetch the entire dataset in JSON format with tools like curl. Useful for integrating the data in other services and visualizaitons."
+              "description": "An API endpoint where you can always fetch the entire dataset in JSON format with tools like curl. Useful for integrating the data in other services and visualizations."
             },
             "csv": {
               "label": "CSV",
@@ -250,7 +265,10 @@
             }
           }
         }
-      }
+      },
+      "about": "About and methodology",
+      "remove_filter": "Remove filter: %s",
+      "clear_filters": "Clear all"
     },
     "timeline": {
       "earlier": "Earlier",
@@ -267,7 +285,8 @@
       "info": "<span>%n events</span> recorded between",
       "histogram_label": "%d: %n events recorded",
       "reset": "reset dates",
-      "default_categories_label": ""
+      "default_categories_label": "",
+      "zoom": "Period shown"
     },
     "cardstack": {
       "show_all": "Show all %n sources",
@@ -290,7 +309,14 @@
       "communication": "Communication",
       "transmitter": "Transmitter",
       "receiver": "Receiver",
-      "warning": "(!) Highly questioned"
-    }
+      "warning": "(!) Highly questioned",
+      "count": {
+        "source": "%n source",
+        "sources": "%n sources"
+      }
+    },
+    "contents": "Contents",
+    "load_error": "The incidents could not be loaded. Check your connection and try again.",
+    "retry": "Try again"
   }
 }

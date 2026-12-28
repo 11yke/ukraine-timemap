@@ -50,12 +50,114 @@ $active: var(--active);
   }
 }
 
+// A square button with an icon. Fingers get 2px more on every side
+@mixin icon-control {
+  @include control;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: $control-size;
+  height: $control-size;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: $radius;
+
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+    }
+  }
+}
+
+// The title and the close button of a panel, a card and a dialog
+@mixin header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 8px 8px 8px 24px;
+  background: $panel;
+  border-bottom: 1px solid $line;
+
+  h2,
+  p {
+    margin: 0;
+    padding: 8px 0;
+    font: 600 16px/24px $mainfont;
+    text-wrap: balance;
+  }
+}
+
+// A row that opens or downloads something: a name, a detail and an icon
+@mixin row-control {
+  @include control($raised);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid $control;
+  border-radius: $source-radius;
+  font: 400 14px/20px $mainfont;
+  text-align: left;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $active;
+    }
+  }
+
+  &:active {
+    transform: none;
+  }
+
+  > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  strong,
+  small {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  strong {
+    color: $offwhite;
+    font-weight: 600;
+  }
+
+  small {
+    color: $midwhite;
+  }
+
+  i {
+    color: $accent;
+    font-size: 20px;
+  }
+}
+
 @mixin primary-control {
   @include control($accent);
+  min-height: $control-size;
+  padding: 0 16px;
   border: 0;
   border-radius: $radius;
   color: $on-accent;
-  font: 600 16px/24px $mainfont;
+  font: 600 14px/20px $mainfont;
 
   @media (hover: hover) {
     &:hover {
@@ -87,6 +189,7 @@ $black-transparent: fade($ground, 0.8);
 
 $shadow: var(--shadow);
 $radius: 8px;
+$control-size: 40px;
 $radius-outer: 12px; // around 4px of padding and an 8px corner
 
 // Posts from X and Telegram come with a 12px corner. They sit 8px from the edge
@@ -138,11 +241,11 @@ $timeline: 13;
 $infopopup-width: 400px;
 $infopopup-left: 122px;
 $infopopup-bottom: 180px;
-$card-width: 480px;
+$card-width: 400px;
 $card-right: 16px;
 $narrative-info-height: 205px;
 $narrative-info-desc-height: 153px;
-$timeline-height: 148px;
+$timeline-height: 144px;
 $toolbar-width: 0px;
 
 $panel-width: 1000px;

@@ -31,43 +31,37 @@
     text-decoration: underline;
   }
 
-  h2 {
-    margin: 0;
-    padding-right: 32px;
-    font-size: 24px;
-    line-height: 32px;
+  .infopopup-content p {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .popup-header {
+    @include header-bar;
   }
 
   .infopopup-content {
     position: relative;
-    padding: 32px;
+    padding: 24px;
 
-    @media screen and (max-width: 600px) {
-      padding: 24px 16px;
+    > :first-child > :first-child {
+      margin-top: 0;
     }
   }
 
   .popup-footer {
     position: sticky;
     bottom: 0;
-    padding: 16px 32px;
+    padding: 12px 24px;
     background: $panel;
     border-top: 1px solid $line;
-
-    @media screen and (max-width: 600px) {
-      padding: 16px;
-    }
   }
 
   // Pictures run edge to edge, one below the other
   .two-columns {
     display: grid;
     gap: 24px;
-    margin: 24px -32px 0;
-
-    @media screen and (max-width: 600px) {
-      margin: 24px -16px 0;
-    }
+    margin: 24px -24px 0;
 
     figure {
       margin: 0;
@@ -79,27 +73,15 @@
     }
 
     figcaption {
-      padding: 8px 32px 0;
+      padding: 8px 24px 0;
       color: $midwhite;
       font-size: 14px;
       line-height: 20px;
-
-      @media screen and (max-width: 600px) {
-        padding: 8px 16px 0;
-      }
     }
-  }
-
-  .side-menu-burg {
-    position: absolute;
-    right: 8px;
-    top: 8px;
   }
 
   .popup-action {
     @include primary-control;
-    min-height: 48px;
-    padding: 0 24px;
 
     @media screen and (max-width: 600px) {
       width: 100%;
@@ -114,7 +96,7 @@
 
   @media (max-height: 1000px) {
     iframe {
-      min-height: 230px;
+      min-height: 232px;
     }
   }
 
@@ -142,7 +124,7 @@
   }
 
   .legend-section {
-    height: 25px;
+    height: 24px;
     display: flex;
     align-items: center;
 

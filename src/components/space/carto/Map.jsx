@@ -20,6 +20,8 @@ import Portal from "../../Portal";
 import Narratives from "./atoms/Narratives";
 import DefsMarkers from "./atoms/DefsMarkers";
 import SatelliteOverlayToggle from "./atoms/SatelliteOverlayToggle";
+import { ToolbarButton } from "../../controls/atoms/ToolbarButton";
+import copy from "../../../common/data/copy.json";
 import LoadingOverlay from "../../atoms/Loading";
 
 import {
@@ -657,12 +659,26 @@ class Map extends Component {
           ui={isFetchingDomain}
           language={this.props.app.language}
         />
-        {this.props.features.USE_SATELLITE_OVERLAY_TOGGLE && (
-          <SatelliteOverlayToggle
-            isUsingSatellite={this.props.ui.isUsingSatellite}
-            toggleSatellite={this.props.actions.toggleTileOverlay}
+        <div className="map-controls">
+          <ToolbarButton
+            label={copy[this.props.app.language].tiles.zoom_in}
+            iconKey="add"
+            onClick={() => this.map.zoomIn()}
+            disabled={this.map?.getZoom() >= this.props.app.map.maxZoom}
           />
-        )}
+          <ToolbarButton
+            label={copy[this.props.app.language].tiles.zoom_out}
+            iconKey="remove"
+            onClick={() => this.map.zoomOut()}
+            disabled={this.map?.getZoom() <= this.props.app.map.minZoom}
+          />
+          {this.props.features.USE_SATELLITE_OVERLAY_TOGGLE && (
+            <SatelliteOverlayToggle
+              isUsingSatellite={this.props.ui.isUsingSatellite}
+              toggleSatellite={this.props.actions.toggleTileOverlay}
+            />
+          )}
+        </div>
         {innerMap}
       </div>
     );

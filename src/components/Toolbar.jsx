@@ -5,7 +5,6 @@ import * as actions from "../actions";
 import * as selectors from "../selectors";
 import config from "../../config";
 
-import { Tabs, TabList, TabPanel } from "react-tabs";
 import FilterListPanel from "./controls/FilterListPanel";
 import CategoriesListPanel from "./controls/CategoriesListPanel";
 import ShapesListPanel from "./controls/ShapesListPanel";
@@ -24,15 +23,39 @@ import {
 } from "../common/utilities";
 import { ToolbarButton } from "./controls/atoms/ToolbarButton";
 import { ThemeToggle } from "./controls/ThemeToggle";
-import logo from "../assets/bellingcat-logo.png";
 import { FullscreenToggle } from "./controls/FullScreenToggle";
 import DownloadPanel from "./controls/DownloadPanel";
+import ActiveFilters from "./controls/ActiveFilters";
 
 class Toolbar extends Component {
   constructor(props) {
     super(props);
     this.onSelectFilter = this.onSelectFilter.bind(this);
+    this.onClearFilters = this.onClearFilters.bind(this);
+    this.onEscape = this.onEscape.bind(this);
     this.state = { _selected: 0, _active: false };
+  }
+
+  componentDidMount() {
+    window.addEventListener("keydown", this.onEscape);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("keydown", this.onEscape);
+  }
+
+  onEscape(event) {
+    if (event.key !== "Escape" || !this.state._active) return;
+    if (document.querySelector("dialog[open]")) return;
+    // one press closes one thing
+    event.preventDefault();
+    this.setState({ _active: false });
+  }
+
+  onClearFilters() {
+    this.props.methods.onSelectFilter(this.props.activeFilters);
+    this.props.actions.updateColoringSet([]);
+    this.props.actions.updateSelected([]);
   }
 
   selectTab(selected) {
@@ -86,12 +109,10 @@ class Toolbar extends Component {
   renderClosePanel() {
     return (
       <button
-        className="panel-header"
+        className="side-menu-burg"
         aria-label={copy[this.props.language].toolbar.close_panel}
         onClick={() => this.selectTab(this.state._selected)}
-      >
-        <div className="caret" />
-      </button>
+      />
     );
   }
 
@@ -103,7 +124,7 @@ class Toolbar extends Component {
   renderToolbarNarrativePanel() {
     const { panels } = this.props.toolbarCopy;
     return (
-      <TabPanel>
+      <>
         <h2>{panels.narratives.label}</h2>
         <p>{panels.narratives.description}</p>
         {this.props.narratives.map((narr) => {
@@ -122,42 +143,34 @@ class Toolbar extends Component {
             </div>
           );
         })}
-      </TabPanel>
+      </>
     );
   }
 
-  renderToolbarCategoriesPanel() {
+  renderToolbarCategoriesPanels() {
     const { categories: panelCategories } = this.props.toolbarCopy.panels;
     const catMap = mapCategoriesToPaths(
       this.props.categories,
       Object.keys(panelCategories)
     );
 
-    return (
-      <div>
-        {Object.keys(catMap).map((type) => {
-          const children = catMap[type];
-          return (
-            <TabPanel key={type}>
-              <CategoriesListPanel
-                categories={children}
-                activeCategories={this.props.activeCategories}
-                onCategoryFilter={this.props.methods.onCategoryFilter}
-                language={this.props.language}
-                title={panelCategories[type].label}
-                description={panelCategories[type].description}
-              />
-            </TabPanel>
-          );
-        })}
-      </div>
-    );
+    return Object.keys(catMap).map((type) => (
+      <CategoriesListPanel
+        key={type}
+        categories={catMap[type]}
+        activeCategories={this.props.activeCategories}
+        onCategoryFilter={this.props.methods.onCategoryFilter}
+        language={this.props.language}
+        title={panelCategories[type].label}
+        description={panelCategories[type].description}
+      />
+    ));
   }
 
   renderToolbarFilterPanel() {
     const { panels } = this.props.toolbarCopy;
     return (
-      <TabPanel>
+      <>
         <FilterListPanel
           filters={this.props.filters}
           activeFilters={this.props.activeFilters}
@@ -167,8 +180,9 @@ class Toolbar extends Component {
           filterColors={this.props.filterColors}
           title={panels.filters.label}
           description={panels.filters.description}
+          events={this.props.domain.events}
         />
-      </TabPanel>
+      </>
     );
   }
 
@@ -177,7 +191,7 @@ class Toolbar extends Component {
 
     if (this.props.features.USE_SHAPES) {
       return (
-        <TabPanel>
+        <>
           <ShapesListPanel
             shapes={this.props.shapes}
             activeShapes={this.props.activeShapes}
@@ -186,7 +200,7 @@ class Toolbar extends Component {
             title={panels.shapes.label}
             description={panels.shapes.description}
           />
-        </TabPanel>
+        </>
       );
     }
   }
@@ -195,23 +209,24 @@ class Toolbar extends Component {
     const { panels } = this.props.toolbarCopy;
 
     return (
-      <TabPanel>
+      <>
         <DownloadPanel
           language={this.props.language}
           title={panels.download.label}
           description={panels.download.description}
           domain={this.props.domain}
         />
-      </TabPanel>
+      </>
     );
   }
 
-  renderToolbarTab(_selected, label, iconKey, key) {
+  renderToolbarTab(_selected, label, iconKey, key, count) {
     return (
       <ToolbarButton
         key={key}
         label={label}
         iconKey={iconKey}
+        count={count}
         isActive={
           this.state._selected === _selected && this.state._active === true
         }
@@ -242,16 +257,21 @@ class Toolbar extends Component {
     const { features, narratives } = this.props;
     const classes =
       this.state._active === true ? "toolbar-panels" : "toolbar-panels folded";
+    // in the order of the buttons in the toolbar
+    const panels = [
+      narratives &&
+        narratives.length !== 0 &&
+        this.renderToolbarNarrativePanel(),
+      ...(features.USE_CATEGORIES ? this.renderToolbarCategoriesPanels() : []),
+      features.USE_ASSOCIATIONS && this.renderToolbarFilterPanel(),
+      features.USE_SHAPES && this.renderToolbarShapePanel(),
+      features.USE_DOWNLOAD && this.renderToolbarDownloadPanel(),
+    ].filter(Boolean);
+
     return (
       <div className={classes}>
         {this.renderClosePanel()}
-        {narratives && narratives.length !== 0
-          ? this.renderToolbarNarrativePanel()
-          : null}
-        {features.USE_CATEGORIES ? this.renderToolbarCategoriesPanel() : null}
-        {features.USE_ASSOCIATIONS ? this.renderToolbarFilterPanel() : null}
-        {features.USE_SHAPES ? this.renderToolbarShapePanel() : null}
-        {features.USE_DOWNLOAD ? this.renderToolbarDownloadPanel() : null}
+        <div className="panel-content">{panels[this.state._selected]}</div>
       </div>
     );
   }
@@ -302,54 +322,61 @@ class Toolbar extends Component {
 
     return (
       <div className="toolbar">
-        <a className="toolbar-logo" href="https://bellingcat.com">
-          <img src={logo} alt="Bellingcat" />
-        </a>
-        <h1 className="toolbar-title">
-          <button onClick={this.props.methods.onTitle}>{title}</button>
-        </h1>
+        <a
+          className="toolbar-logo"
+          href="https://bellingcat.com"
+          aria-label="Bellingcat"
+        />
+        <h1 className="toolbar-title">{title}</h1>
         <div className="toolbar-tabs">
-          <TabList>
-            {narrativesExist
-              ? this.renderToolbarTab(
-                  narrativesIdx,
-                  panels.narratives.label,
-                  panels.narratives.icon
-                )
-              : null}
-            {features.USE_CATEGORIES
-              ? this.renderToolbarCategoryTabs(categoryIdxs)
-              : null}
-            {features.USE_ASSOCIATIONS
-              ? this.renderToolbarTab(
-                  filtersIdx,
-                  panels.filters.label,
-                  panels.filters.icon
-                )
-              : null}
-            {features.USE_SHAPES
-              ? this.renderToolbarTab(
-                  shapesIdx,
-                  panels.shapes.label,
-                  panels.shapes.icon
-                )
-              : null}
-            {features.USE_DOWNLOAD
-              ? this.renderToolbarTab(
-                  downloadIdx,
-                  panels.download.label,
-                  panels.download.icon
-                )
-              : null}
-            {features.USE_FULLSCREEN && (
-              <FullscreenToggle language={this.props.language} />
-            )}
-            <ThemeToggle
-              theme={this.props.theme}
-              language={this.props.language}
-              onChange={this.props.actions.setTheme}
+          {narrativesExist
+            ? this.renderToolbarTab(
+                narrativesIdx,
+                panels.narratives.label,
+                panels.narratives.icon
+              )
+            : null}
+          {features.USE_CATEGORIES
+            ? this.renderToolbarCategoryTabs(categoryIdxs)
+            : null}
+          {features.USE_ASSOCIATIONS
+            ? this.renderToolbarTab(
+                filtersIdx,
+                panels.filters.label,
+                panels.filters.icon,
+                "filters",
+                this.props.activeFilters.length
+              )
+            : null}
+          {features.USE_SHAPES
+            ? this.renderToolbarTab(
+                shapesIdx,
+                panels.shapes.label,
+                panels.shapes.icon
+              )
+            : null}
+          {features.USE_DOWNLOAD
+            ? this.renderToolbarTab(
+                downloadIdx,
+                panels.download.label,
+                panels.download.icon
+              )
+            : null}
+          {features.USE_COVER && (
+            <ToolbarButton
+              label={copy[this.props.language].toolbar.about}
+              iconKey="info_outline"
+              onClick={this.props.methods.onTitle}
             />
-          </TabList>
+          )}
+          {features.USE_FULLSCREEN && (
+            <FullscreenToggle language={this.props.language} />
+          )}
+          <ThemeToggle
+            theme={this.props.theme}
+            language={this.props.language}
+            onChange={this.props.actions.setTheme}
+          />
         </div>
         <BottomActions
           info={{
@@ -365,13 +392,6 @@ class Toolbar extends Component {
           }}
           features={this.props.features}
         />
-
-        <div id="made-with">
-          Made with{" "}
-          <a href="https://github.com/forensic-architecture/timemap">TimeMap</a>
-          , free software from{" "}
-          <a href="https://forensic-architecture.org">Forensic Architecture</a>
-        </div>
       </div>
     );
   }
@@ -384,10 +404,31 @@ class Toolbar extends Component {
         id="toolbar-wrapper"
         className={`toolbar-wrapper ${isNarrative ? "narrative-mode" : ""}`}
       >
-        <Tabs onSelect={() => null} selectedIndex={this.state._selected}>
-          {this.renderToolbarTabs()}
-          {this.renderToolbarPanels()}
-        </Tabs>
+        {this.renderToolbarTabs()}
+        {this.renderToolbarPanels()}
+        <div className="toolbar-below">
+          {!this.state._active && (
+            <ActiveFilters
+              filters={this.props.filters}
+              activeFilters={this.props.activeFilters}
+              coloringSet={this.props.coloringSet}
+              filterColors={this.props.filterColors}
+              language={this.props.language}
+              onRemove={this.onSelectFilter}
+              onClear={this.onClearFilters}
+            />
+          )}
+          <div id="made-with">
+            Made with{" "}
+            <a href="https://github.com/forensic-architecture/timemap">
+              TimeMap
+            </a>
+            , free software from{" "}
+            <a href="https://forensic-architecture.org">
+              Forensic Architecture
+            </a>
+          </div>
+        </div>
       </div>
     );
   }

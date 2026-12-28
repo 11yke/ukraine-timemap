@@ -7,7 +7,8 @@
   position: absolute;
   top: #{$card-right};
   right: $card-right;
-  max-height: calc(100% - #{$timeline-height} - 56px);
+  // the credit of the map stays readable below it
+  max-height: calc(100% - #{$timeline-height} - 40px);
   animation: rise var(--base) var(--ease) both;
   height: auto;
   width: $card-width;
@@ -46,30 +47,8 @@
   }
 
   .card-stack-header {
-    position: initial;
-    top: $card-right;
-    width: 100%;
-    max-width: $card-width;
-    box-sizing: border-box;
-    background: $panel;
-    border-bottom: 1px solid $line;
-    font-size: 16px;
-    cursor: pointer;
-    text-align: left;
-    z-index: 20;
-
-    .header-copy {
-      margin: 0;
-      padding: 16px 24px;
-      line-height: 24px;
-      font-weight: 600;
-    }
-
-    .side-menu-burg {
-      position: absolute;
-      right: 8px;
-      top: 6px;
-    }
+    @include header-bar;
+    flex: none;
   }
 
   .card-stack-content {

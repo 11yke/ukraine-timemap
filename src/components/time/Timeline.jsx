@@ -403,7 +403,7 @@ class Timeline extends Component {
     classes += isHistogram ? " histogram" : "";
 
     return (
-      <div className={classes} onKeyDown={this.props.onKeyDown} tabIndex="1">
+      <div className={classes} onKeyDown={this.props.onKeyDown}>
         <Header
           title={title}
           from={this.state.timerange[0]}
@@ -415,6 +415,12 @@ class Timeline extends Component {
           isFolded={this.state.isFolded}
           toggleLabel={copy[this.props.app.language].timeline.toggle}
           resetTest={resetTest}
+          canReset={
+            !!this.initialTimeRange &&
+            this.state.timerange.some(
+              (date, idx) => +date !== +this.initialTimeRange[idx]
+            )
+          }
           resetClick={() => {
             this.setState({
               timerange: this.initialTimeRange
@@ -525,9 +531,9 @@ class Timeline extends Component {
                 label={copy[this.props.app.language].timeline.earlier}
               />
               <ZoomControls
+                label={copy[this.props.app.language].timeline.zoom}
                 extent={this.getTimeScaleExtent()}
                 zoomLevels={timeline.zoomLevels}
-                dims={dims}
                 onApplyZoom={this.onApplyZoom}
               />
               <Handles

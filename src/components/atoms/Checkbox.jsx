@@ -1,6 +1,13 @@
 import { DEFAULT_CHECKBOX_COLOR } from "../../common/constants";
 
-const Checkbox = ({ label, isActive, onClickCheckbox, color, styleProps }) => {
+const Checkbox = ({
+  label,
+  count,
+  isActive,
+  onClickCheckbox,
+  color,
+  styleProps,
+}) => {
   const checkboxColor = color ? color : DEFAULT_CHECKBOX_COLOR;
   const baseStyles = {
     checkboxStyles: {
@@ -35,6 +42,7 @@ const Checkbox = ({ label, isActive, onClickCheckbox, color, styleProps }) => {
         </div>
       </button>
       <label htmlFor={generatedId}>{label}</label>
+      {count && <span className="item-count">{count}</span>}
     </div>
   );
 };

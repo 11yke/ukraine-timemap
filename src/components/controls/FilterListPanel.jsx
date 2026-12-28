@@ -1,9 +1,11 @@
+import { useMemo } from "react";
 import Checkbox from "../atoms/Checkbox";
 import { marked } from "marked";
 import {
   aggregateFilterPaths,
+  countEventsByFilter,
   getFilterIdxFromColorSet,
-  getPathLeaf,
+  getFilterLabel,
 } from "../../common/utilities";
 
 /** recursively get an array of node keys to toggle */
@@ -28,10 +30,13 @@ function FilterListPanel({
   filterColors,
   title,
   description,
+  events,
 }) {
+  const counts = useMemo(() => countEventsByFilter(events), [events]);
+
   function createNodeComponent(filter, depth) {
     const [key, children] = filter;
-    const pathLeaf = getPathLeaf(key);
+    const label = getFilterLabel(filters, key);
     const matchingKeys = getFiltersToToggle(filter, activeFilters);
     const idxFromColorSet = getFilterIdxFromColorSet(key, coloringSet);
     const assignedColor =
@@ -41,17 +46,14 @@ function FilterListPanel({
 
     const styles = {
       color: assignedColor,
-      marginLeft: `${depth * 20}px`,
+      marginLeft: `${depth * 16}px`,
     };
 
     return (
-      <li
-        key={pathLeaf.replace(/ /g, "_")}
-        className="filter-filter"
-        style={{ ...styles }}
-      >
+      <li key={key} className="filter-filter" style={{ ...styles }}>
         <Checkbox
-          label={pathLeaf}
+          label={label}
+          count={(counts[key] || 0).toLocaleString(language)}
           isActive={activeFilters.includes(key)}
           onClickCheckbox={(e) => {
             e.preventDefault();
@@ -74,11 +76,11 @@ function FilterListPanel({
     const aggregatedFilterPaths = aggregateFilterPaths(filters);
 
     return (
-      <div className="scrolled-area">
+      <ul className="scrolled-area">
         {Object.entries(aggregatedFilterPaths).map((filter) =>
           createNodeComponent(filter, 0)
         )}
-      </div>
+      </ul>
     );
   }
 

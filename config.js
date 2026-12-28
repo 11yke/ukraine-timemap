@@ -33,16 +33,17 @@ const config = {
       },
       timeline: {
         dimensions: {
-          height: 90,
-          contentHeight: 90,
+          height: 88,
+          contentHeight: 88,
+          marginLeft: 16,
         },
         zoomLevels: [
           // { label: "Zoom to 2 weeks", duration: 14 * one_day },
           // { label: "Zoom to 1 month", duration: 31 * one_day },
           // { label: "Zoom to 6 months", duration: 6 * 31 * one_day },
-          { label: "Zoom to 1 year", duration: 12 * 31 * one_day },
-          { label: "Zoom to 2 years", duration: 2 * 12 * 31 * one_day },
-          { label: "Zoom to 5 years", duration: 5 * 12 * 31 * one_day },
+          { label: "1 year", duration: 12 * 31 * one_day },
+          { label: "2 years", duration: 2 * 12 * 31 * one_day },
+          { label: "5 years", duration: 5 * 12 * 31 * one_day },
         ],
         range: {
           /**
@@ -73,7 +74,7 @@ const config = {
       flags: { isInfopoup: false, isCover: false },
       cover: {
         title: "About and Methodology",
-        exploreButton: "BACK TO THE PLATFORM",
+        exploreButton: "Back to the map",
         description: [
           "## Scope of Research",
           "This database, organised on Forensic Architecture's [TimeMap](https://github.com/forensic-architecture/timemap) platform and customised for this project, is focused on incidents in Ukraine that have resulted in potential civilian harm. These include: incidents where rockets or missiles struck civilian areas, where attacks have resulted in the destruction of civilian infrastructure, where the presence of civilian injuries are visible and/or the presence of immobile civilian bodies. This database began collection on February 24, 2022 and intends to be a living document that will continue to be updated as long as the conflict persists. While we are attempting to collect as many incidents as possible, we cannot possibly guarantee to collect them all nor will we be able to corroborate the locations of all the incidents we collect. Those we do not corroborate the originality or exact location of will not be shown on the map. Therefore, this map is not an exhaustive list of civilian harm in Ukraine but rather a representation of all incidents which we have been able to collect and of which we have been able to determine the exact locations. ",

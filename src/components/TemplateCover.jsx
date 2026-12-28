@@ -3,8 +3,7 @@ import { connect } from "react-redux";
 import { Player } from "video-react";
 import { marked } from "marked";
 import MediaOverlay from "./atoms/Media";
-// import falogo from "../assets/fa-logo.png";
-import bcatlogo from "../assets/bellingcat-logo.png";
+import copy from "../common/data/copy.json";
 const MEDIA_HIDDEN = -2;
 
 /**
@@ -20,6 +19,12 @@ class TemplateCover extends Component {
       video: MEDIA_HIDDEN,
       featureLang: 0,
     };
+    this.sections = [];
+  }
+
+  goToSection(index) {
+    this.sections[index].scrollIntoView();
+    this.sections[index].focus({ preventScroll: true });
   }
 
   getVideo(index, headerEndIndex) {
@@ -152,26 +157,35 @@ class TemplateCover extends Component {
       );
     }
 
-    const { videos, footerButton } = this.props.cover;
-    const { showing } = this.props;
+    const { videos, footerButton, headerVideos, headerButton } =
+      this.props.cover;
+    const sections = [].concat(this.props.cover.description || []);
+    const headings = sections
+      .map((text, index) => [text.match(/^##? (.+)/)?.[1], index])
+      .filter(([heading]) => heading);
+
     return (
-      <div className="default-cover-container">
-        {showing && (
-          <div className="cover-header">
-            <a className="cover-logo-container" href="https://bellingcat.com">
-              <img
-                className="cover-logo"
-                src={bcatlogo}
-                alt="Bellingcat logo"
-              />
-            </a>
-          </div>
+      <div className="cover-layout">
+        {headings.length > 2 && (
+          <details
+            className="cover-index"
+            open={window.innerWidth > 800 ? true : undefined}
+          >
+            <summary>{copy[this.props.language].contents}</summary>
+            <ol>
+              {headings.map(([heading, index]) => (
+                <li key={index}>
+                  <button onClick={() => this.goToSection(index)}>
+                    {heading}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </details>
         )}
         <div className="cover-content">
           {this.props.cover.bgVideo ? (
-            <div
-              className={`fullscreen-bg ${!this.props.showing ? "hidden" : ""}`}
-            >
+            <div className="fullscreen-bg">
               <video
                 loop
                 muted
@@ -183,7 +197,6 @@ class TemplateCover extends Component {
               </video>
             </div>
           ) : null}
-          <h2 dangerouslySetInnerHTML={{ __html: this.props.cover.title }} />
           {this.props.cover.subtitle ? (
             <h3 style={{ marginTop: 0 }}>{this.props.cover.subtitle}</h3>
           ) : null}
@@ -192,34 +205,22 @@ class TemplateCover extends Component {
           ) : null}
 
           {this.props.cover.featureVideo ? this.renderFeature() : null}
-          <div className="hero thin">
-            {this.props.cover.headerVideos ? this.renderHeaderVideos() : null}
-            {this.props.cover.headerButton
-              ? this.renderButton(this.props.cover.headerButton)
-              : null}
-            <div className="row">
-              <div className="cell yellow" onClick={this.props.showAppHandler}>
-                {this.props.cover.exploreButton}
-              </div>
+          {headerVideos || headerButton ? (
+            <div className="hero thin">
+              {headerVideos ? this.renderHeaderVideos() : null}
+              {headerButton ? this.renderButton(headerButton) : null}
             </div>
-          </div>
+          ) : null}
 
-          {Array.isArray(this.props.cover.description) ? (
-            this.props.cover.description.map((e, index) => (
-              <div
-                key={index}
-                className="md-container"
-                dangerouslySetInnerHTML={{ __html: marked(e) }}
-              />
-            ))
-          ) : (
+          {sections.map((text, index) => (
             <div
+              key={index}
+              ref={(node) => (this.sections[index] = node)}
+              tabIndex={-1}
               className="md-container"
-              dangerouslySetInnerHTML={{
-                __html: marked(this.props.cover.description),
-              }}
+              dangerouslySetInnerHTML={{ __html: marked(text) }}
             />
-          )}
+          ))}
 
           {videos ? (
             <div className="hero">
@@ -270,6 +271,7 @@ class TemplateCover extends Component {
 function mapStateToProps(state) {
   return {
     cover: state.app.cover,
+    language: state.app.language,
   };
 }
 

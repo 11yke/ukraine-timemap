@@ -2,7 +2,8 @@
 
 By default, instances of Timemap use no cover. By setting the `USE_COVER` flag
 to true in [config.js][], however, you can use explanatory text and videos that are 
-displayed when your instance is first loaded.
+displayed when your instance is first loaded, and from the information button in
+the toolbar. A description with three or more `##` headings gets a list of contents.
 
 The structure you need to specify in `app.cover` in the Redux store overrides
 in config.js is outlined below:

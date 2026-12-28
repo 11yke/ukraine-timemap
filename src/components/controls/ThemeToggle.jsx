@@ -24,5 +24,3 @@ export const ThemeToggle = ({ theme, language, onChange }) => {
     />
   );
 };
-
-ThemeToggle.tabsRole = "Tab";

@@ -14,7 +14,7 @@ function zoomIsActive(duration, extent, max) {
   return duration === extent;
 }
 
-const TimelineZoomControls = ({ extent, zoomLevels, dims, onApplyZoom }) => {
+const TimelineZoomControls = ({ extent, zoomLevels, onApplyZoom, label }) => {
   function renderZoom(zoom, idx) {
     const max = zoomLevels.reduce((acc, vl) =>
       acc.duration < vl.duration ? vl : acc
@@ -36,7 +36,7 @@ const TimelineZoomControls = ({ extent, zoomLevels, dims, onApplyZoom }) => {
     zoomLevels = DEFAULT_ZOOM_LEVELS;
   }
   return (
-    <div className="zoom-controls">
+    <div className="zoom-controls" role="group" aria-label={label}>
       {zoomLevels.map((z, idx) => renderZoom(z, idx))}
     </div>
   );

@@ -8,6 +8,7 @@ import CardMedia from "./atoms/Media";
 import Sources from "./atoms/Sources";
 
 import { makeNiceDate, isEmptyString } from "../../common/utilities";
+import copy from "../../common/data/copy.json";
 import hash from "object-hash";
 
 export const generateCardLayout = {
@@ -80,6 +81,7 @@ export const Card = ({
   onSelect = () => {},
   sources = [],
   isSelected = false,
+  isCollapsible = false,
   language = "en-US",
   theme,
 }) => {
@@ -160,7 +162,7 @@ export const Card = ({
       case "button":
         return (
           <div className="card-cell">
-            {field.title && <h4>{field.title}</h4>}
+            {field.title && <h3>{field.title}</h3>}
             {/* <div className="card-row"> */}
             {field.value.map((t, idx) => (
               <CardButton key={`card-button-${idx}`} {...t} />
@@ -171,11 +173,11 @@ export const Card = ({
       case "text":
         return !isEmptyString(field.value) && <CardText {...field} />;
       case "title":
-        return <h3 className="card-title">{field.value}</h3>;
+        return <h2 className="card-title">{field.value}</h2>;
       case "data":
         return (
           <div className="card-cell">
-            <h4>{field.title}</h4>
+            <h3>{field.title}</h3>
             <div className="card-data">{field.value}</div>
           </div>
         );
@@ -184,7 +186,7 @@ export const Card = ({
       case "links":
         return (
           <div className="card-cell">
-            {field.title && <h4>{field.title}</h4>}
+            {field.title && <h3>{field.title}</h3>}
             <div className="card-row m0">
               {field.value.map(({ text, href }, idx) => (
                 <a href={href} key={`card-links-url-${idx}`}>
@@ -202,7 +204,7 @@ export const Card = ({
         return shouldFieldRender ? (
           // <div className="card-cell">
           <div>
-            {field.title && <h4>{field.title}</h4>}
+            {field.title && <h3>{field.title}</h3>}
             <div className="card-row m0">
               {field.value.map((t, idx) => (
                 <CardText key={`card-list-text-${idx}`} value={t} {...t} />
@@ -231,28 +233,74 @@ export const Card = ({
   // TODO: render afterCaret appropriately from props
   sources = [];
 
+  const isTitled = content[0]?.[0]?.kind === "title";
+  const title = content[0]?.[0]?.value;
+  const isListed = isCollapsible && isTitled;
+  const media = content
+    .filter((row) => row[0].kind === "sources")
+    .flatMap((row) => row[0].values.flat().flatMap((field) => field.value));
+
+  const renderBody = () => (
+    <>
+      <div className="card-body">
+        {content
+          .slice(isListed ? 1 : 0)
+          .filter((row) => row[0].kind !== "sources")
+          .map((row) => renderRow(row, cardIdx))}
+      </div>
+      {media.length > 0 && (
+        <Sources
+          media={media}
+          title={title}
+          theme={theme}
+          language={language}
+        />
+      )}
+    </>
+  );
+
+  /** One line per event, so many of them can be compared before opening one */
+  const renderListed = () => {
+    const { source, sources: sourcesCopy } = copy[language].cardstack.count;
+    const summary = content.flat().find((field) => field.kind === "text");
+
+    return (
+      <details
+        name="event-card"
+        onToggle={({ currentTarget }) => {
+          setIsOpen(currentTarget.open);
+          // the one that was open closes, which moves this one
+          if (currentTarget.open) currentTarget.scrollIntoView();
+        }}
+      >
+        <summary>
+          <span>
+            <h2>{title}</h2>
+            {summary && <small className="card-summary">{summary.value}</small>}
+            <small className="card-data">
+              {(media.length === 1 ? source : sourcesCopy).replace(
+                "%n",
+                media.length
+              )}
+            </small>
+          </span>
+          <i className="material-icons" aria-hidden="true">
+            expand_more
+          </i>
+        </summary>
+        {/* posts only load for the event that is open */}
+        {isOpen && renderBody()}
+      </details>
+    );
+  };
+
   return (
     <li
       key={hash(content)}
       className={`event-card ${isSelected ? "selected" : ""}`}
       onClick={onSelect}
     >
-      <div className="card-body">
-        {content
-          .filter((row) => row[0].kind !== "sources")
-          .map((row) => renderRow(row, cardIdx))}
-      </div>
-      {content
-        .filter((row) => row[0].kind === "sources" && row[0].values.length > 0)
-        .map((row, idx) => (
-          <Sources
-            key={idx}
-            media={row[0].values.flat().flatMap((field) => field.value)}
-            title={content[0][0].value}
-            theme={theme}
-            language={language}
-          />
-        ))}
+      {isListed ? renderListed() : renderBody()}
 
       {/* {isOpen && (
         <div className="card-bottomhalf">
