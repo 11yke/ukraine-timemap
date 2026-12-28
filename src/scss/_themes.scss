@@ -1,0 +1,149 @@
+/*
+ * Three colour themes, set as data-theme on <html> (see src/common/theme.js).
+ * Text reaches 7:1 on every surface it sits on (WCAG AAA), controls and
+ * markers reach 3:1. The first four series colours stay apart for readers with
+ * any kind of colour blindness.
+ */
+@each $family,
+  $weights
+    in (
+      "Sans": (
+        400: "Regular",
+        600: "SemiBold",
+      ),
+      "Mono": (
+        400: "Regular",
+        600: "SemiBold",
+      )
+    )
+{
+  @each $weight, $name in $weights {
+    @font-face {
+      font-family: "Timemap #{$family}";
+      font-weight: $weight;
+      font-display: swap;
+      src: url("../assets/fonts/Timemap#{$family}-#{$name}.woff2")
+        format("woff2");
+    }
+  }
+}
+
+:root {
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --base: 280ms;
+  --toolbar-width: 110px;
+  --error-red: var(--alert);
+}
+
+:root,
+[data-theme="dim"] {
+  color-scheme: dark;
+  --ground: #0d1b16;
+  --panel: #14281f;
+  --raised: #203c2e;
+  --active: #2a5742;
+  --line: #345444;
+  --control: #7d9a89;
+  --ink: #e4eee7;
+  --muted: #b8cdbf;
+  --accent: #a4dbb7;
+  --on-accent: #0d1b16;
+  --signal: #f0b43c;
+  --alert: #ff9d8a;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --map-filter: sepia(1) hue-rotate(100deg) saturate(1.6) brightness(0.62);
+
+  --series-1: var(--signal);
+  --series-2: #42a3fd;
+  --series-3: #df539f;
+  --series-4: #a29015;
+  --series-5: #b79cf0;
+  --series-6: #a1887f;
+  --series-7: #90a4ae;
+  --series-8: #e57373;
+  --series-9: #80cbc4;
+}
+
+[data-theme="dark"] {
+  --ground: #050807;
+  --panel: #0c1210;
+  --raised: #1a2320;
+  --active: #264237;
+  --line: #2c3833;
+  --control: #7a8c83;
+  --ink: #f2f7f4;
+  --muted: #b3c1b9;
+  --accent: #b0e6c3;
+  --on-accent: #050807;
+  --signal: #f7bd4a;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.64);
+  --map-filter: sepia(0.5) hue-rotate(90deg) brightness(0.44) contrast(1.08);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f2f7f1;
+  --panel: #ffffff;
+  --raised: #e3eee4;
+  --active: #cfe3d4;
+  --line: #b8ccbf;
+  --control: #6b8374;
+  --ink: #172b23;
+  --muted: #38513f;
+  --accent: #1a5640;
+  --on-accent: #ffffff;
+  --signal: #8f4700;
+  --alert: #96281b;
+  --shadow: 0 8px 24px rgba(23, 43, 35, 0.16);
+  --map-filter: sepia(0.16) hue-rotate(60deg) brightness(0.95);
+
+  --series-2: #0081e7;
+  --series-3: #a01e6f;
+  --series-4: #768b09;
+  --series-5: #5f38ca;
+  --series-6: #6d4c41;
+  --series-7: #546e7a;
+  --series-8: #c62828;
+  --series-9: #00796b;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

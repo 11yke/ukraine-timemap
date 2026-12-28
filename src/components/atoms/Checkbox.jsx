@@ -5,7 +5,7 @@ const Checkbox = ({ label, isActive, onClickCheckbox, color, styleProps }) => {
   const baseStyles = {
     checkboxStyles: {
       background: isActive ? checkboxColor : "none",
-      border: `1px solid ${checkboxColor}`,
+      border: `2px solid ${checkboxColor}`,
     },
   };
   const containerStyles = styleProps ? styleProps.containerStyles : {};
@@ -24,7 +24,12 @@ const Checkbox = ({ label, isActive, onClickCheckbox, color, styleProps }) => {
       className={isActive ? "item active" : "item"}
       onClick={onClickCheckboxWrapper}
     >
-      <button id={generatedId} onClick={onClickCheckboxWrapper}>
+      <button
+        id={generatedId}
+        role="checkbox"
+        aria-checked={isActive}
+        onClick={onClickCheckboxWrapper}
+      >
         <div className="border" style={containerStyles}>
           <div className="checkbox" style={checkboxStyles} />
         </div>

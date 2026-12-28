@@ -156,11 +156,17 @@ class TemplateCover extends Component {
     const { showing } = this.props;
     return (
       <div className="default-cover-container">
-        <div className={showing ? "cover-header" : "cover-header minimized"}>
-          <a className="cover-logo-container" href="https://bellingcat.com">
-            <img className="cover-logo" src={bcatlogo} alt="Bellingcat logo" />
-          </a>
-        </div>
+        {showing && (
+          <div className="cover-header">
+            <a className="cover-logo-container" href="https://bellingcat.com">
+              <img
+                className="cover-logo"
+                src={bcatlogo}
+                alt="Bellingcat logo"
+              />
+            </a>
+          </div>
+        )}
         <div className="cover-content">
           {this.props.cover.bgVideo ? (
             <div

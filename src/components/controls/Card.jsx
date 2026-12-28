@@ -5,6 +5,7 @@ import CardButton from "./atoms/Button";
 import CardCaret from "./atoms/Caret";
 import CardCustom from "./atoms/CustomField";
 import CardMedia from "./atoms/Media";
+import Sources from "./atoms/Sources";
 
 import { makeNiceDate, isEmptyString } from "../../common/utilities";
 import hash from "object-hash";
@@ -80,6 +81,7 @@ export const Card = ({
   sources = [],
   isSelected = false,
   language = "en-US",
+  theme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggle = () => setIsOpen(!isOpen);
@@ -235,26 +237,22 @@ export const Card = ({
       className={`event-card ${isSelected ? "selected" : ""}`}
       onClick={onSelect}
     >
-      {content.map((row, idx) => {
-        if (row[0].kind === "sources" && row[0].values.length > 0) {
-          return (
-            <div key={idx}>
-              <details open={true}>
-                <summary>
-                  <span className="summary-line"></span>
-                  <span className="summary-text">
-                    <span className="summary-show">Show</span>{" "}
-                    <span className="summary-hide">Hide</span> sources (
-                    {row[0].values.length})
-                  </span>
-                  <span className="summary-line"></span>
-                </summary>
-                {row[0].values.map((r) => renderRow(r, cardIdx, row[0]))}
-              </details>
-            </div>
-          );
-        } else return renderRow(row, cardIdx);
-      })}
+      <div className="card-body">
+        {content
+          .filter((row) => row[0].kind !== "sources")
+          .map((row) => renderRow(row, cardIdx))}
+      </div>
+      {content
+        .filter((row) => row[0].kind === "sources" && row[0].values.length > 0)
+        .map((row, idx) => (
+          <Sources
+            key={idx}
+            media={row[0].values.flat().flatMap((field) => field.value)}
+            title={content[0][0].value}
+            theme={theme}
+            language={language}
+          />
+        ))}
 
       {/* {isOpen && (
         <div className="card-bottomhalf">

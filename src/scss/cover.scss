@@ -37,19 +37,6 @@
   transition: all 0.6s ease;
   transition-delay: 0.3s;
 
-  &.minimized {
-    top: 96px;
-    right: 16px;
-    transition: all 0.6s ease;
-    transition-delay: 0s;
-    z-index: 10;
-
-    @media screen and (max-width: 600px) {
-      top: 152px;
-      right: 8px;
-    }
-  }
-
   .cover-logo-container {
     display: block;
     padding: 0;
@@ -121,7 +108,7 @@
     max-height: calc(100% - 280px);
     min-width: 19%;
     max-width: 19%;
-    color: black;
+    color: $on-accent;
 
     .il-video-pill {
       display: flex;
@@ -144,7 +131,7 @@
       &:hover {
         cursor: pointer;
         background-color: $darkwhite;
-        color: white;
+        color: $offwhite;
       }
     }
   }
@@ -186,7 +173,7 @@
 
         &.plain {
           min-height: 10px;
-          background-color: black;
+          background-color: $ground;
           letter-spacing: 1px;
         }
 
@@ -263,7 +250,7 @@
 
     .verify-tabs {
       background-color: $yellow;
-      color: black;
+      color: $on-accent;
       display: flex;
       flex-direction: column;
 
@@ -306,7 +293,7 @@
   min-height: 150px;
   min-width: 100%;
   padding: 10px;
-  background-color: black;
+  background-color: $ground;
   display: flex;
   justify-content: center;
 
@@ -318,13 +305,13 @@
     max-height: 80px;
     margin-top: 30px;
     background-color: $offwhite;
-    color: black;
+    color: $on-accent;
     transition: all 0.3s ease;
 
     &:hover {
       cursor: pointer;
-      background-color: darken($offwhite, 30%);
-      color: black;
+      background-color: $midwhite;
+      color: $on-accent;
     }
   }
 }

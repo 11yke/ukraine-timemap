@@ -1,17 +1,16 @@
 // Burger transition
 .side-menu-burg {
-  overflow: hidden;
   margin: 0;
   appearance: none;
   box-shadow: none;
-  border-radius: 0;
+  border-radius: 50%;
   border: 0;
   cursor: pointer;
   background: none;
   position: relative;
   width: 18px;
   height: 18px;
-  padding: 3px;
+  padding: 13px;
   box-sizing: content-box;
 
   &:before,
@@ -20,7 +19,7 @@
     position: absolute;
     right: 50%;
     right: calc(50% - 1px);
-    top: 3px;
+    top: 13px;
     width: 2px;
     height: 18px;
     background-color: $midwhite;
@@ -31,19 +30,22 @@
   &:after {
     transform: rotate(-45deg);
   }
-  &:hover:after,
-  &:hover:before {
-    background-color: #fff;
+  transition: transform var(--base) var(--ease);
+
+  &:hover {
+    transform: rotate(90deg);
+
+    &:before,
+    &:after {
+      background-color: $offwhite;
+    }
+  }
+
+  &:active {
+    transform: rotate(90deg) scale(0.88);
   }
 
   &.hidden {
     display: none;
   }
-
-  &.is-active {
-  }
-}
-
-.side-menu-burg:focus {
-  outline: none;
 }

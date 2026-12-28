@@ -1,121 +1,105 @@
 @import "burger";
 
 .infopopup {
-  display: block;
-  position: absolute;
-  width: 600px;
-  max-width: calc(min(60vw, 100%));
-  color: $offwhite;
-  background: $panel;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 32px;
-  box-sizing: border-box;
-  font-size: $large;
-  transition: opacity 0.5s ease 0.1s, z-index 0.1s ease 0s;
-  opacity: 1;
-  z-index: $overheader;
-  border: 1px solid $line;
-  border-radius: $radius;
-  box-shadow: $shadow;
-  max-height: calc(100vh - 32px);
+  width: min(600px, 100vw - 16px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: $radius-outer;
+  background: $panel;
+  color: $offwhite;
+  font-size: 16px;
+  line-height: 24px;
+  box-shadow: 0 0 0 1px $line, $shadow;
+  animation: rise var(--base) var(--ease);
 
-  &__bg {
-    background-color: rgba($ground, 0.64);
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+  &:focus {
+    outline: none;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.64);
+    animation: appear var(--base) var(--ease);
+  }
+
+  a {
+    color: $accent;
+    text-decoration: underline;
+  }
+
+  h2 {
+    margin: 0;
+    padding-right: 32px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .infopopup-content {
+    position: relative;
+    padding: 32px;
+
+    @media screen and (max-width: 600px) {
+      padding: 24px 16px;
+    }
+  }
+
+  .popup-footer {
+    position: sticky;
     bottom: 0;
-    z-index: 100;
-    cursor: pointer;
-    &.hidden {
-      display: none;
+    padding: 16px 32px;
+    background: $panel;
+    border-top: 1px solid $line;
+
+    @media screen and (max-width: 600px) {
+      padding: 16px;
     }
   }
 
-  @media screen and (max-width: 600px) {
-    width: calc(100vw - 16px);
-    max-width: none;
-    padding: 24px 16px;
-    figcaption {
-      overflow-wrap: break-word;
-      font-size: 0.75rem;
-    }
-  }
-  p:nth-last-child(1) {
-    margin-bottom: 0;
-  }
-
-  &.hidden {
-    transition: 0.5s ease;
-    opacity: 0;
-  }
-
+  // Pictures run edge to edge, one below the other
   .two-columns {
-    display: flex;
-    flex-direction: row;
-    max-width: 100%;
-    overflow: hidden;
-    margin-top: 20px;
-    gap: 20px;
-    justify-content: space-between;
-    align-items: flex-start;
-    &_column {
-      flex: 1;
+    display: grid;
+    gap: 24px;
+    margin: 24px -32px 0;
 
-      figure {
-        margin: 0;
-      }
-      figcaption {
-        margin-top: 8px;
-        font-size: 12px;
-        line-height: 16px;
-        text-align: left;
-        color: $midwhite;
-      }
-      img {
-        height: 128px;
-        object-fit: cover;
-        border-radius: 4px;
+    @media screen and (max-width: 600px) {
+      margin: 24px -16px 0;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    figcaption {
+      padding: 8px 32px 0;
+      color: $midwhite;
+      font-size: 14px;
+      line-height: 20px;
+
+      @media screen and (max-width: 600px) {
+        padding: 8px 16px 0;
       }
     }
   }
 
   .side-menu-burg {
     position: absolute;
-    right: 16px;
-    top: 16px;
-    &.light {
-      &.is-active span:after,
-      &.is-active span:before {
-        background: $offwhite;
-      }
-    }
-  }
-
-  &.dark {
-    background: $panel;
+    right: 8px;
+    top: 8px;
   }
 
   .popup-action {
-    height: 48px;
+    @include primary-control;
+    min-height: 48px;
     padding: 0 24px;
-    margin-top: 24px;
-    position: sticky;
-    bottom: 0;
-    border: 0;
-    border-radius: $radius;
-    background: $accent;
-    color: $ground;
-    font: 600 16px/24px $mainfont;
-    cursor: pointer;
-
-    &:hover {
-      background: $offwhite;
-    }
 
     @media screen and (max-width: 600px) {
       width: 100%;
@@ -134,26 +118,9 @@
     }
   }
 
-  &.mobile {
-    border: none;
-    padding: 5vmin;
-    .side-menu-burg {
-      display: none;
-    }
-  }
-
   .legend {
     display: flex;
     flex-direction: column;
-  }
-
-  .legend-header {
-    h2 {
-      width: 100%;
-      margin: 0;
-      padding-right: 32px;
-      box-sizing: border-box;
-    }
   }
 
   .legend-container {

@@ -3,60 +3,91 @@
   src: url(../assets/fonts/timemapfont.woff); // a Lato woff by default
 }
 
-@font-face {
-  font-family: "Timemap Sans";
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/TimemapSans-Regular.woff2) format("woff2");
+$mainfont: "Timemap Sans", Helvetica, sans-serif;
+$monofont: "Timemap Mono", Menlo, monospace;
+
+// The values live in _themes.scss, one set per theme
+$ground: var(--ground);
+$panel: var(--panel);
+$raised: var(--raised);
+$line: var(--line);
+$control: var(--control);
+$accent: var(--accent);
+$on-accent: var(--on-accent);
+$signal: var(--signal); // incidents and warnings only
+$active: var(--active);
+
+@function fade($color, $amount) {
+  @return color-mix(in srgb, #{$color} #{$amount * 100%}, transparent);
 }
 
-@font-face {
-  font-family: "Timemap Sans";
-  font-weight: 600;
-  font-display: swap;
-  src: url(../assets/fonts/TimemapSans-SemiBold.woff2) format("woff2");
+// Every control reacts the same way to a pointer, a press and the keyboard
+@mixin control($background: transparent) {
+  background-color: $background;
+  color: $midwhite;
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease), color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $raised;
+      color: $offwhite;
+    }
+  }
+
+  &:active {
+    background-color: $active;
+    color: $offwhite;
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+  }
 }
 
-@font-face {
-  font-family: "Timemap Mono";
-  font-weight: 400;
-  font-display: swap;
-  src: url(../assets/fonts/TimemapMono-Regular.woff2) format("woff2");
-}
+@mixin primary-control {
+  @include control($accent);
+  border: 0;
+  border-radius: $radius;
+  color: $on-accent;
+  font: 600 16px/24px $mainfont;
 
-@font-face {
-  font-family: "Timemap Mono";
-  font-weight: 600;
-  font-display: swap;
-  src: url(../assets/fonts/TimemapMono-SemiBold.woff2) format("woff2");
-}
+  @media (hover: hover) {
+    &:hover {
+      background-color: $offwhite;
+      color: $ground;
+    }
+  }
 
-// Surfaces, from the map up
-$ground: #0d1b16;
-$panel: #14281f;
-$raised: #203c2e;
-$line: #345444;
-$accent: #a4dbb7;
-$signal: #f0b43c; // incidents and warnings only
+  &:active {
+    background-color: $offwhite;
+    color: $ground;
+  }
+}
 
 $event_default: $signal;
 
-$offwhite: #e4eee7;
-$offwhite-transparent: rgba($panel, 0.96);
+$offwhite: var(--ink);
+$offwhite-transparent: fade($panel, 0.96);
 $lightwhite: $raised;
-$midwhite: #a0b9a8;
+$midwhite: var(--muted);
 $darkwhite: $accent;
 $yellow: $accent;
-$red: #e5917c;
+$red: var(--alert);
 $green: $accent;
 $midgrey: $line;
 $darkgrey: $panel;
 $black: $ground;
-$active: #276249;
-$black-transparent: rgba($ground, 0.8);
+$black-transparent: fade($ground, 0.8);
 
-$shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+$shadow: var(--shadow);
 $radius: 8px;
+$radius-outer: 12px; // around 4px of padding and an 8px corner
 
 // Category colors
 $default: red;
@@ -77,13 +108,10 @@ $other: yellow;
   background: $beta;
 }
 
-$mainfont: "Timemap Sans", Helvetica, sans-serif;
-$monofont: "Timemap Mono", Menlo, monospace;
-
 // Font sizes
 $xsmall: 12px;
 $small: 12px;
-$normal: 12px; //1em;
+$normal: 14px;
 $large: 14px; //1.1em;
 $xlarge: 16px; //1.2em;
 $xxlarge: 20px; //1.4em;
@@ -108,7 +136,7 @@ $card-width: 480px;
 $card-right: 16px;
 $narrative-info-height: 205px;
 $narrative-info-desc-height: 153px;
-$timeline-height: 130px;
+$timeline-height: 148px;
 $toolbar-width: 0px;
 
 $panel-width: 1000px;
@@ -118,9 +146,3 @@ $vimeo-height: $panel-height * 0.5;
 $banner-height: 100px;
 $padding: 20px;
 $header-inset: 10px;
-
-// CSS variables (for React access)
-:root {
-  --toolbar-width: 110px;
-  --error-red: #{$red};
-}

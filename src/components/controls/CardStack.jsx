@@ -80,6 +80,7 @@ class CardStack extends Component {
           cardIdx={idx}
           content={content}
           language={this.props.language}
+          theme={this.props.theme}
           isLoading={this.props.isLoading}
           isSelected={selections[idx]}
         />
@@ -188,6 +189,7 @@ function mapStateToProps(state) {
     isLoading: state.app.flags.isFetchingSources,
     cardUI: state.ui.card,
     colors: state.ui.coloring.colors,
+    theme: state.ui.theme,
     coloringSet: state.app.associations.coloringSet,
     features: state.features,
   };

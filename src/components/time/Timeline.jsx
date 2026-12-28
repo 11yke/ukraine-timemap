@@ -387,7 +387,7 @@ class Timeline extends Component {
 
     const title = copy[this.props.app.language].timeline.info.replace(
       "%n",
-      domain.eventCountInTimeRange
+      domain.eventCountInTimeRange.toLocaleString(app.language)
     );
 
     const resetTest = copy[this.props.app.language].timeline.reset;
@@ -518,11 +518,11 @@ class Timeline extends Component {
 
             <div className="timeline-bottom">
               <Handles
-                dims={dims}
                 onMoveTime={(dir) => {
                   this.onMoveTime(dir);
                 }}
                 backward={true}
+                label={copy[this.props.app.language].timeline.earlier}
               />
               <ZoomControls
                 extent={this.getTimeScaleExtent()}
@@ -531,11 +531,11 @@ class Timeline extends Component {
                 onApplyZoom={this.onApplyZoom}
               />
               <Handles
-                dims={dims}
                 onMoveTime={(dir) => {
                   this.onMoveTime(dir);
                 }}
                 backward={false}
+                label={copy[this.props.app.language].timeline.later}
               />
             </div>
           </div>

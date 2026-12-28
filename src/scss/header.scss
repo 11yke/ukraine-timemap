@@ -1,5 +1,5 @@
 .header {
-  background: #000000;
+  background: $ground;
   position: fixed;
   padding: 10px;
   z-index: 10;
@@ -14,7 +14,7 @@
 
   .header-title {
     a {
-      color: darken($offwhite, 5%);
+      color: $midwhite;
       font-size: $xlarge;
       letter-spacing: 0.1em;
       float: left;

@@ -5,19 +5,35 @@
   top: 16px;
   right: 16px;
   z-index: $map-overlay;
-  border: 1px solid $line;
-  border-radius: $radius;
+  border-radius: $radius-outer;
+  box-shadow: 0 0 0 1px $line, $shadow;
   overflow: hidden;
+  transition: right var(--base) var(--ease);
+
+  // Move aside for an open card
+  @media screen and (min-width: 601px) {
+    body:has(.card-stack:not(.folded)) & {
+      right: calc(#{$card-width} + #{$card-right} * 2);
+
+      // no room beside the toolbar: go below it
+      @media screen and (max-width: 1000px) {
+        top: 120px;
+      }
+    }
+  }
 
   @media screen and (max-width: 600px) {
-    top: 72px;
+    top: calc(72px + env(safe-area-inset-top));
     right: 8px;
   }
 
   .satellite-overlay-toggle-button {
+    width: 56px;
+    height: 56px;
+    padding: 0;
     cursor: pointer;
-    width: 64px;
-    height: 64px;
+    background-size: cover;
+    transition: transform var(--base) var(--ease);
 
     border: none;
     color: white;
@@ -25,19 +41,19 @@
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    padding-bottom: 8px;
-
-    &.satellite-overlay-toggle-map {
-      color: black;
-    }
 
     &:hover {
-      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    &:active {
+      transform: scale(0.96);
     }
 
     .label {
-      font-size: $normal;
-      font-family: $mainfont;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.72);
+      font: 600 12px/20px $mainfont;
     }
   }
 }

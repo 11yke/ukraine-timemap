@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import store from "./store";
 import App from "./components/App";
+import { applyTheme } from "./common/theme";
+
+applyTheme(store.getState().ui.theme);
 
 const root = ReactDOM.createRoot(document.getElementById("explore-app"));
 root.render(

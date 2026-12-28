@@ -11,7 +11,7 @@ import {
   calculateTotalClusterPoints,
 } from "../../../../common/utilities";
 
-const HIGHLIGHT_COLOR = "#ff6b5c";
+const HIGHLIGHT_COLOR = "var(--alert)";
 const RING_WIDTH = 4;
 
 const DefsClusters = () => (

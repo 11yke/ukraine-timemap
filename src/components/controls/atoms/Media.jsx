@@ -1,141 +1,70 @@
-import { useRef } from "react";
-import { useCallback } from "react";
 import { typeForPath } from "../../../common/utilities";
-import TwitterTweet from'./TwitterTweet'
+import TwitterTweet from "./TwitterTweet";
 import TelegramPostEmbed from "./TelegramEmbed";
 
-const TITLE_LENGTH = 50;
-// TODO should videos
-//    - play inline
-//    - appear zoomed out/in
-//    - only show cover image and then lightbox when clicked
-//    - show video control plane?
-// TODO landscape image doesn't fit in box properly
-const Media = ({ cardIdx, src, title, graphic }) => {
-  const wrapGraphic = (content) => {
-    if (!graphic) return content;
+const TWEET_ID = /\/status\/([0-9]+)/;
 
-    const contentId = `graphic${cardIdx}`;
-    const overlayId = `overlay-${contentId}`;
+const Media = ({ src, title, graphic, theme, isRevealed, onReveal }) => {
+  if (graphic && !isRevealed) {
     return (
-      <div>
-        <div className={`card-cell media source-graphic ${overlayId}`}>
-          <button
-            onClick={() => {
-              Array.from(document.querySelectorAll("." + contentId)).map(
-                (o) => (o.style.display = "block")
-              );
-              // Array.from(document.querySelectorAll("." + overlayId)).map(o => o.remove())
-              Array.from(document.querySelectorAll("." + overlayId)).map(
-                (o) => (o.style.display = "none")
-              );
-              // document.getElementById(contentId).style.display = "block"
-            }}
-          >
-            Graphic content
-            <br />
-            Click here to show
-          </button>
-        </div>
-        <span className={contentId} style={{ display: "none" }}>
-          {content}
-        </span>
+      <button className="media-cover" onClick={onReveal}>
+        <strong>Graphic content</strong>
+        Click here to show
+      </button>
+    );
+  }
+
+  if (src === "HIDDEN") {
+    return (
+      <div className="media-cover">
+        <strong>Source hidden</strong>
+        Privacy concerns
       </div>
     );
-  };
-  const videoRef = useRef();
-  const onVideoStart = useCallback(() => {
-    return videoRef.current?.play();
-  }, []);
-  const onVideoStop = useCallback(() => {
-    return videoRef.current?.pause();
-  }, []);
-
-  const type = typeForPath(src);
-  const formattedTitle =
-    title && title.length > TITLE_LENGTH
-      ? `${title.slice(0, TITLE_LENGTH + 1)}...`
-      : title;
-
-  switch (type) {
-    case "Video":
-      return wrapGraphic(
-        <div className="card-cell media">
-          {title && <h4 title={title}>{formattedTitle}</h4>}
-          <video
-            onMouseEnter={onVideoStart}
-            onMouseLeave={onVideoStop}
-            ref={videoRef}
-            // controls
-            // controlsList="nodownload noremoteplayback"
-            disablePictureInPicture
-          >
-            <source src={src} />
-          </video>
-        </div>
-      );
-    case "Image":
-      return wrapGraphic(
-        <div className="card-cell media">
-          {title && <h4 title={title}>{formattedTitle}</h4>}
-          <div className="img-wrapper">
-            <img
-              src={src}
-              alt="an inline photograph for the event card component"
-            />
-          </div>
-        </div>
-      );
-
-    case "Telegram":
-      if (src.includes("https://t.me/c/")) {
-        return <div>Private <a href={src}>telegram post</a></div>
-      }
-      try {
-        return wrapGraphic(
-          <div className="card-cell media embedded">
-            <TelegramPostEmbed src={src} />
-          </div>
-        );
-      } catch (error) {
-        return <div>Unable to display <a href={src}>telegram post</a></div>
-      }
-
-    case "Tweet":
-      const tweetIdRegex =
-        /https?:\/\/(mobile\.){0,1}twitter.com\/[0-9a-zA-Z_]{1,20}\/status\/([0-9]*)/;
-      const match = tweetIdRegex.exec(src);
-      if (!match || match.length < 2) {
-        return null;
-      }
-      const tweetId = match[match.length - 1];
-      try {
-        return wrapGraphic(
-          <div className="card-cell media embedded">
-            <TwitterTweet
-              tweetId={tweetId}
-              options={{ conversation: "none", theme: "dark" }}
-            />
-          </div>
-        );
-      } catch (error) {
-        return <div>Unable to display <a href={src}>tweet</a></div>
-      }
-    default:
-      if (src === "HIDDEN") {
-        return (
-          <div className="card-cell media source-hidden">
-            <h4>
-              Source hidden
-              <br />
-              Privacy concerns
-            </h4>
-          </div>
-        );
-      } else {
-        return <div><a href={src}>other source</a></div>
-      }
   }
+
+  const isDark = theme !== "light";
+  const type = typeForPath(src);
+
+  if (type === "Video") {
+    return (
+      <video className="media" src={src} controls playsInline preload="metadata">
+        <track kind="captions" />
+      </video>
+    );
+  }
+  if (type === "Image") {
+    return <img className="media" src={src} alt={title || ""} loading="lazy" />;
+  }
+  if (type === "Telegram" && !src.includes("https://t.me/c/")) {
+    return (
+      <div className="media">
+        <TelegramPostEmbed src={src} isDark={isDark} />
+      </div>
+    );
+  }
+  if (type === "Tweet" && TWEET_ID.test(src)) {
+    return (
+      <div className="media">
+        <TwitterTweet
+          tweetId={TWEET_ID.exec(src)[1]}
+          options={{ conversation: "none", theme: isDark ? "dark" : "light" }}
+        />
+      </div>
+    );
+  }
+
+  // Everything else opens at the source: name the site, so readers know where
+  // the link goes
+  const host = URL.canParse(src) ? new URL(src).hostname : src;
+  return (
+    <a className="media-link" href={src} target="_blank" rel="noreferrer">
+      {host.replace(/^www\./, "")}
+      <i className="material-icons" aria-hidden="true">
+        open_in_new
+      </i>
+    </a>
+  );
 };
 
 export default Media;

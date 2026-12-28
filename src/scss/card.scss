@@ -1,33 +1,25 @@
 .event-card {
   box-sizing: border-box;
   margin: 0;
-  padding: 24px;
-  transition: 0.2 ease;
+  padding: 0;
   border: 0;
   opacity: 1;
   color: $offwhite;
   list-style-type: none;
-  transition: background-color 0.4s;
   text-align: left;
   overflow-y: auto;
   height: 100%;
   max-width: $card-width;
 
   & + .event-card {
-    border-top: 1px solid $line;
-  }
-
-  &:hover {
-    background: $lightwhite;
-    transition: background-color 0.4s;
-    // cursor: pointer;
+    border-top: 8px solid $ground;
   }
 
   h4 {
     margin-bottom: 0;
     margin-right: 5px;
-    font-size: 12px;
-    line-height: 16px;
+    font-size: 14px;
+    line-height: 20px;
     font-weight: 400;
     color: $midwhite;
 
@@ -38,13 +30,6 @@
 
   p {
     margin: 0;
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 600;
   }
 
   .card-data {
@@ -103,7 +88,7 @@
 
       &:hover {
         background-color: $darkgrey;
-        color: white;
+        color: $offwhite;
         cursor: pointer;
 
         background-position: left bottom;
@@ -190,7 +175,7 @@
 
   .warning {
     background: $red;
-    color: white;
+    color: $offwhite;
     text-transform: uppercase;
     width: 100%;
     text-align: center;
@@ -202,50 +187,6 @@
     .estimated-timestamp {
       color: $midwhite;
       margin-left: 5px;
-    }
-  }
-
-  .media {
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-
-    .img-wrapper {
-      width: 100%;
-      display: flex;
-      img {
-        max-width: 100%;
-        height: auto;
-        object-fit: cover;
-      }
-    }
-
-    video {
-      width: 100%;
-      padding-bottom: 10px;
-      user-select: none;
-      &:focus {
-        outline: 0 !important;
-      }
-    }
-
-    video::-webkit-media-controls-panel {
-      // remove Chrome's gradient
-      background-image: none !important;
-      filter: brightness(0.9);
-      display: flex;
-      align-self: flex-end;
-      // flex-basis: 35px;
-      background-color: rgba($red, 0.6);
-    }
-
-    /* Could Use thise as well for Individual Controls */
-    video::-webkit-media-controls-play-button {
-      align-self: center;
-    }
-
-    video::-webkit-media-controls-timeline {
-      display: none;
     }
   }
 
@@ -292,91 +233,189 @@
       }
     }
   }
+}
 
-  .embedded {
-    // width: calc(#{$card-width} - 50px) !important;
-    width: 100%;
+.card-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  text-wrap: balance;
+}
 
-    .twitter-tweet,
-    .twitter-tweet iframe {
+.card-body {
+  padding: 24px;
+
+  @media screen and (max-width: 600px) {
+    padding: 24px 16px;
+  }
+}
+
+// Posts and pictures run edge to edge, one below the other
+.card-sources {
+  display: grid;
+  gap: 4px;
+  background: $ground;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  .twitter-tweet {
+    margin: 0 !important;
+
+    &,
+    iframe {
+      width: 100% !important;
       max-width: 100% !important;
     }
   }
 
-  .source-hidden,
-  .source-graphic {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    // width: calc(#{$card-width} - 35px);
-    border: 1px solid $line;
-    min-height: 160px;
-    background-color: $raised;
-    border-radius: 4px;
-    cursor: auto;
-    h4 {
-      color: $offwhite;
-    }
-  }
-
-  details {
-    margin-top: 18px;
-  }
-  /* Styling the Disclosure Widgets */
-  details > summary {
-    cursor: pointer;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    &:hover {
-      .summary-text {
-        background: rgba($active, 0.3);
-      }
-    }
-    .summary-hide {
-      display: none;
-    }
-    .summary-line {
-      height: 1px;
-      flex: 1;
-      background: $line;
-    }
-    .summary-text {
-      padding: 5px 9px;
-      border-radius: 6px;
-      margin: 0 6px;
-      transition: background 0.3s ease;
-    }
-  }
-
-  details[open] {
-    .summary-hide {
-      display: inline;
-    }
-    .summary-show {
-      display: none;
-    }
-  }
-
-  details > summary > * {
-    display: inline;
+  // Posts bring their own colours: a frame in another scheme than the page gets
+  // a white background
+  iframe {
+    display: block;
+    color-scheme: light;
   }
 }
-.media.source-graphic {
-  background-color: $raised;
-  button {
-    width: 100%;
-    min-height: 160px;
-    border: 0;
-    background: none;
-    color: $offwhite;
-    font: 600 14px/24px $mainfont;
-    cursor: pointer;
 
-    &:hover {
-      color: $accent;
-    }
+@supports (animation-timeline: view()) {
+  .card-sources > .media {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 240px;
+  }
+}
+
+.media-cover,
+.media-link,
+.card-more {
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  font: 400 16px/24px $mainfont;
+}
+
+.media-cover {
+  display: grid;
+  place-content: center;
+  min-height: 160px;
+  background: $raised;
+  color: $midwhite;
+  text-align: center;
+
+  strong {
+    color: $offwhite;
+    font-weight: 600;
+  }
+}
+
+button.media-cover {
+  @include control($raised);
+
+  &:hover {
+    background-color: $active;
+  }
+
+  &:active {
+    transform: none;
+  }
+}
+
+.media-link {
+  @include control($panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 24px;
+  color: $accent;
+  text-decoration: none;
+
+  &:active {
+    transform: none;
+  }
+
+  i {
+    font-size: 20px;
+  }
+}
+
+.card-more {
+  @include control($panel);
+  min-height: 56px;
+  color: $accent;
+  font-weight: 600;
+
+  &:active {
+    transform: none;
+  }
+}
+
+.sources-dialog {
+  width: min(1200px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: $radius-outer;
+  background: $panel;
+  color: $offwhite;
+  box-shadow: 0 0 0 1px $line, $shadow;
+  animation: rise var(--base) var(--ease);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.64);
+    animation: appear var(--base) var(--ease);
+  }
+
+  @media screen and (max-width: 600px) {
+    width: 100vw;
+    max-height: 92dvh;
+    margin-bottom: 0;
+    border-radius: $radius-outer $radius-outer 0 0;
+    animation-name: sheet;
+  }
+}
+
+.sources-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 16px 24px;
+  background: $panel;
+  border-bottom: 1px solid $line;
+
+  .card-title {
+    padding: 6px 0;
+  }
+
+  .side-menu-burg {
+    flex: none;
+  }
+}
+
+.sources-grid {
+  columns: 3 320px;
+  gap: 16px;
+  padding: 24px;
+
+  @media screen and (max-width: 600px) {
+    padding: 0;
+  }
+
+  > * {
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+
+  .media-link {
+    background-color: $raised;
   }
 }

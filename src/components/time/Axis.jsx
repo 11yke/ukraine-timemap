@@ -65,7 +65,9 @@ class TimelineAxis extends Component {
       // A label on the very left edge starts there, so it isn't cut off
       select(this.xAxis1Ref.current)
         .selectAll(".tick text")
-        .attr("text-anchor", (d) => (this.props.scaleX(d) < 32 ? "start" : null));
+        .attr("text-anchor", (d) =>
+          this.props.scaleX(d) < 32 ? "start" : null
+        );
     }
   }
 

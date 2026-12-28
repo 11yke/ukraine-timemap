@@ -20,8 +20,16 @@ The URLs for these endpoints, as well as other configurable settings in your tim
 | features.USE_ASSOCIATIONS | Enable / Disable filters | boolean | No |
 | features.USE_SITES | Enable / Disable sites | boolean | No |
 | features.USE_TIMELINE_HISTOGRAM | Draw the timeline as bars (events per month, week or day, depending on the zoom) instead of one dot per event. Ignored when `USE_CATEGORIES` or `GRAPH_NONLOCATED` is on, and while a narrative is open | boolean | Yes |
+| store.app.map.places | Place names drawn on the map, each `{ name, localName, position: [lat, long], zoom }`. A name shows from its `zoom` on, where it finds a free spot; earlier places in the list go first. The bundled list comes from Natural Earth (public domain) | Array of objects | Yes |
+| store.ui.tiles.light | Base map for the light theme. Without it, every theme uses `tiles.default` | String (tile URL) | Yes |
+| store.ui.tiles.attribution | Credit line for the base map | String (HTML) | Yes |
+| store.ui.coloring.colors | Colours for selected filters. `var(--series-1)` to `var(--series-9)` follow the theme; a fixed colour stays the same in all of them | Array of strings | Yes |
 
 In this configuration file you'll need to replace the required endpoints with functioning ones. Additionally, you'll want to initialize your application set in `MAP_ANCHOR`, as a (lat, long) pair, which determines the specific location at which the application will center itself on start.
+
+### Themes
+
+Readers can switch between a light, a dim and a dark theme. The first visit follows the setting of their device; after that their own choice is kept in the browser. The colours of each theme are CSS variables in `src/scss/_themes.scss`. If you change them, keep text at a contrast of 7:1 or more, and controls and markers at 3:1 or more.
 
 ### Data requirements
 

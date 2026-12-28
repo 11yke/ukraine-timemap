@@ -49,6 +49,11 @@
       }
     },
     "toolbar": {
+      "themes": {
+        "light": "Tema: claro",
+        "dim": "Tema: tenue",
+        "dark": "Tema: oscuro"
+      },
       "close_panel": "Cerrar panel",
       "title": "Título",
       "filters": "Filtros",
@@ -70,6 +75,8 @@
       }
     },
     "timeline": {
+      "earlier": "Antes",
+      "later": "Después",
       "toggle": "Mostrar u ocultar la línea de tiempo",
       "zoomLevels": [
         {
@@ -105,11 +112,13 @@
         "Testimonio Grupo 03",
         "Otras categorias"
       ],
-      "info": "%n eventos ocurridos entre",
+      "info": "<span>%n eventos</span> registrados entre",
       "histogram_label": "%d: %n eventos registrados",
       "default_categories_label": "Eventos"
     },
     "cardstack": {
+      "show_all": "Mostrar las %n fuentes",
+      "close": "Cerrar",
       "date_title": "Fecha incidente",
       "location_title": "Ubicación",
       "summary_title": "Resumen",
@@ -180,6 +189,11 @@
       }
     },
     "toolbar": {
+      "themes": {
+        "light": "Theme: light",
+        "dim": "Theme: dim",
+        "dark": "Theme: dark"
+      },
       "close_panel": "Close panel",
       "title": "TITLE",
       "panels": {
@@ -237,6 +251,8 @@
       }
     },
     "timeline": {
+      "earlier": "Earlier",
+      "later": "Later",
       "toggle": "Show or hide the timeline",
       "labels_title": "Testimonies",
       "labels": [
@@ -246,12 +262,14 @@
         "Testimony Group 03",
         "Other"
       ],
-      "info": "Showing <span>%n events</span> that occurred between",
+      "info": "<span>%n events</span> recorded between",
       "histogram_label": "%d: %n events recorded",
       "reset": "reset dates",
       "default_categories_label": ""
     },
     "cardstack": {
+      "show_all": "Show all %n sources",
+      "close": "Close",
       "header": "selected events",
       "timestamp": "Day and time",
       "unknown_location": "Unknown location",

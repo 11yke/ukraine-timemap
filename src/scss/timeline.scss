@@ -7,14 +7,15 @@
   height: auto;
   background: $ground;
   color: $offwhite;
-  transition: transform 0.3s ease;
+  transition: transform var(--base) var(--ease);
+  padding-bottom: env(safe-area-inset-bottom);
   z-index: $timeline;
   border-top: 1px solid $line;
 
   &.folded {
     transform: translateY(100%);
 
-    .timeline-header .timeline-toggle p .arrow-down {
+    .timeline-header .timeline-toggle button .arrow-down {
       transform: translate(0, 0px) rotate(-135deg);
       -webkit-transform: translate(0, 5px) rotate(-135deg);
     }
@@ -43,24 +44,26 @@
       text-align: center;
 
       button {
+        @include control($ground);
+        position: relative;
         display: block;
         width: 64px;
-        height: 25px;
+        height: 24px;
         padding: 0;
-        margin: 0 auto;
-        background: $ground;
-        margin-top: -25px;
+        margin: -25px auto 0;
         border: 1px solid $line;
         border-bottom: 0;
         border-radius: 8px 8px 0 0;
-        cursor: pointer;
 
-        &:hover {
-          .arrow-down {
-            transition: 0.2s ease;
-            border-right: 2px solid $offwhite;
-            border-bottom: 2px solid $offwhite;
-          }
+        // Easy to hit with a finger while it stays small to the eye
+        &::before {
+          content: "";
+          position: absolute;
+          inset: -20px 0 0;
+        }
+
+        &:active {
+          transform: none;
         }
       }
 
@@ -70,8 +73,8 @@
         transition: 0.2s ease;
         transform: rotate(45deg);
         -webkit-transform: rotate(45deg);
-        border-right: 2px solid $midwhite;
-        border-bottom: 2px solid $midwhite;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
       }
     }
     @media screen and (max-width: 1040px) {
@@ -81,23 +84,24 @@
     }
 
     .timeline-info {
-      width: 400px;
+      width: 336px;
       position: absolute;
       bottom: 100%;
       margin-bottom: 16px;
       margin-left: 16px;
       background: $panel;
-      border: 1px solid $line;
+      box-shadow: 0 0 0 1px $line, $shadow;
       padding: 16px;
       box-sizing: border-box;
-      border-radius: $radius;
+      border-radius: $radius-outer;
+      animation: rise var(--base) var(--ease) both;
       &.hidden {
         display: none;
       }
       p {
         margin: 0;
         font-family: $monofont;
-        font-size: 12px;
+        font-size: 14px;
         line-height: 24px;
 
         span {
@@ -110,39 +114,41 @@
           font-weight: 400;
 
           span {
-            display: block;
+            margin-right: 4px;
             font-size: 24px;
             line-height: 32px;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
           }
         }
       }
 
       .reset-button {
+        @include control;
         float: right;
-        padding: 0;
+        margin: -10px -8px;
+        padding: 0 8px;
+        min-height: 44px;
         border: 0;
-        background: none;
+        border-radius: 4px;
         color: $accent;
-        line-height: 24px;
-        cursor: pointer;
         font-family: $mainfont;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 400;
       }
 
       .timeline-notice {
         display: flex;
         gap: 8px;
-        align-items: center;
+        align-items: flex-start;
         margin-top: 8px;
-        font-size: 12px;
-        line-height: 16px;
+        font-size: 14px;
+        line-height: 20px;
         font-weight: 400;
         color: $midwhite;
 
         i {
-          font-size: 16px;
+          font-size: 20px;
           color: $signal;
         }
       }
@@ -284,19 +290,25 @@
           fill: transparent;
         }
 
-        // A light base shines through the bars, which lifts the purple to a
-        // 3:1 contrast with the panel
+        // The base shines through, which sets the bar under the pointer apart
         .histogram-base,
         .histogram-selected {
           fill: $offwhite;
         }
 
+        .histogram-base,
         .histogram-bar {
-          opacity: 0.78;
+          transform-origin: 0 100%;
+          transform-box: view-box;
+          animation: appear var(--base) var(--ease) both;
+        }
+
+        .histogram-bar {
+          transition: opacity var(--fast) var(--ease);
         }
 
         &.active .histogram-bar {
-          opacity: 0.6;
+          opacity: 0.64;
         }
 
         &:focus-visible .histogram-hit {
@@ -379,27 +391,21 @@
   }
 
   .zoom-level-button {
-    padding: 8px;
-    line-height: 16px;
-    font-size: 12px;
-    cursor: pointer;
-    text-anchor: middle;
-    transition: 0.2s ease;
-    color: $midwhite;
-    border-radius: 4px;
+    @include control;
+    min-height: 44px;
+    padding: 0 16px;
     border: 0;
-    background-color: transparent;
+    border-radius: $radius;
+    font-size: 14px;
+    line-height: 16px;
     font-weight: 600;
     text-align: center;
 
     @media screen and (max-width: 600px) {
+      padding: 0 8px;
       font-size: 12px;
     }
 
-    &:hover {
-      color: $offwhite;
-      background-color: rgba($active, 0.3);
-    }
     &.active {
       color: $offwhite;
       background-color: $active;
@@ -438,40 +444,26 @@
   justify-content: space-between;
 }
 .timeline-handle {
-  width: 30px;
-  height: 30px;
-  text-align: right;
+  @include control;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: 5px;
-  border-radius: 4px;
-  cursor: pointer;
-  &:hover {
-    background-color: rgba($active, 0.4);
-    .timeline-handle__triangle {
-      border-color: transparent $offwhite transparent transparent;
-    }
-  }
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 8px;
+  padding: 0;
+  border: 0;
+  border-radius: $radius;
+
   &__triangle {
     display: block;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 7px 10px 7px 0;
-    border-color: transparent $midwhite transparent transparent;
+    border: solid transparent;
+    border-width: 8px 10px 8px 0;
+    border-right-color: currentColor;
   }
-  &.right {
-    margin-right: 5px;
-    &:hover {
-      background-color: rgba($active, 0.4);
-      .timeline-handle__triangle {
-        border-color: transparent transparent transparent $offwhite;
-      }
-    }
-    .timeline-handle__triangle {
-      border-width: 7px 0 7px 10px;
-      border-color: transparent transparent transparent $midwhite;
-    }
+
+  &.right .timeline-handle__triangle {
+    transform: rotate(180deg);
   }
 }

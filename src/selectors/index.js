@@ -40,9 +40,13 @@ export const getTimelineDimensions = (state) => state.app.timeline.dimensions;
 export const selectNarrative = (state) => state.app.associations.narrative;
 export const getFeatures = (state) => state.features;
 export const getEventRadius = (state) => state.ui.eventRadius;
-export const getTile = (state) => state.ui.tiles.current;
 export const isUsingSatellite = (state) =>
   state.ui.tiles.current === state.ui.tiles.satellite;
+/** A light theme can bring its own base map */
+export const getTile = (state) =>
+  !isUsingSatellite(state) && state.ui.theme === "light" && state.ui.tiles.light
+    ? state.ui.tiles.light
+    : state.ui.tiles.current;
 export const getMapLat = (state) => state.app.map.anchor[0];
 export const getMapLng = (state) => state.app.map.anchor[1];
 export const getMapZoom = (state) => state.app.map.startZoom;

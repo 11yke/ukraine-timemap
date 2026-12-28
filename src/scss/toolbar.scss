@@ -3,82 +3,74 @@
 
 .toolbar-wrapper {
   position: fixed;
-  top: 0px;
-  left: 0px;
+  top: 0;
+  left: 0;
   z-index: $header;
-  background: transparent;
-
-  &.narrative-mode {
-    left: -0;
-  }
 
   .toolbar {
-    position: relative;
+    position: fixed;
+    top: 16px;
+    left: 16px;
     display: flex;
-    width: auto;
-    height: 64px;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+    align-items: center;
+    padding: 4px;
+    background: $panel;
+    border-radius: $radius-outer;
+    box-shadow: 0 0 0 1px $line, $shadow;
     color: $offwhite;
-    text-align: center;
     font-size: $normal;
-    font-weight: 400;
-    z-index: $header;
+    animation: appear var(--base) var(--ease) both;
 
-    button {
-      background: $raised;
+    @media screen and (max-width: 600px) {
+      top: calc(8px + env(safe-area-inset-top));
+      left: 8px;
+      right: 8px;
+    }
+
+    .toolbar-logo {
+      flex: none;
+      height: 48px;
+      border-radius: $radius;
+      overflow: hidden;
+      transition: opacity var(--fast) var(--ease);
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      img {
+        display: block;
+        height: 100%;
+      }
+    }
+
+    .toolbar-title {
+      flex: 1;
+      margin: 0;
+      font-size: 16px;
+
+      button {
+        @include control;
+        width: 100%;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: $radius;
+        color: $offwhite;
+        font: 600 16px/20px $mainfont;
+        text-align: left;
+
+        @media screen and (max-width: 600px) {
+          padding: 0 8px;
+          font-size: 14px;
+          line-height: 16px;
+        }
+      }
     }
 
     .react-tabs__tab-list {
+      display: flex;
       margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      grid-gap: 8px;
-      margin-left: 16px;
-      padding: 0;
-      height: 100%;
-    }
-
-    .toolbar-header {
-      padding: 0 16px;
-      margin: 16px 0 0 16px;
-      height: 48px;
-      border: 1px solid $line;
-      border-radius: $radius;
-      box-sizing: border-box;
-      background-color: $panel;
-      transition: 0.2s ease;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      p {
-        font-size: 16px;
-        line-height: 24px;
-        font-weight: 600;
-        margin: 0;
-      }
-    }
-
-    @media screen and (max-width: 600px) {
-      .react-tabs__tab-list {
-        margin-left: 8px;
-      }
-      .toolbar-header {
-        margin: 8px 0 0 8px;
-      }
-      .toolbar-header p {
-        white-space: pre-wrap;
-        font-size: 14px;
-        line-height: 16px;
-        text-align: left;
-      }
-    }
-
-    .toolbar-tabs {
       padding: 0;
     }
 
@@ -214,26 +206,18 @@
     margin-top: 14px;
   }
   .download-button {
+    @include primary-control;
     width: 48px;
     height: 48px;
+    flex: none;
     padding: 0;
-    font-size: 12px;
-    flex-direction: column;
-    text-align: center;
     display: inline-flex;
-    vertical-align: middle;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: $ground;
-    border: 1px solid $accent;
-    background: $accent;
-    border-radius: $radius;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s ease;
-    &:hover {
-      background: $offwhite;
-    }
+    font-size: 12px;
+    line-height: 16px;
+    vertical-align: middle;
   }
   .download-description {
     display: inline-block;
@@ -244,28 +228,21 @@
   }
 
   .toolbar-tab {
+    @include control;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    font-weight: 400;
-    padding: 0;
-    height: auto;
+    flex: none;
     width: 48px;
     height: 48px;
-    box-sizing: border-box;
-    margin-top: 16px;
-    background: $panel;
-    border: 1px solid $line;
+    padding: 0;
+    border: 0;
     border-radius: $radius;
 
     @media screen and (max-width: 600px) {
-      margin-top: 8px;
+      width: 44px;
     }
-    cursor: pointer;
-    transition: 0.2s ease;
-    color: $midwhite;
 
     svg {
       // transform: scale(0.7);
@@ -290,42 +267,47 @@
       }
     }
 
-    &:hover {
-      .tab-caption {
-        transform: scale(1);
-      }
-    }
     .tab-caption {
-      display: block;
-      text-align: center;
-      font-size: 1rem;
       position: absolute;
-      top: 100%;
-      top: calc(100% + 5px);
-      background: $raised;
+      top: calc(100% + 12px);
       padding: 4px 8px;
-      font-size: 12px;
-      color: $offwhite;
       border-radius: 4px;
-      transform: scale(0);
-      transition: transform 0.15s ease;
-      user-select: none;
-      &:after {
-        content: "";
-        display: block;
-        position: absolute;
-        width: 6px;
-        height: 6px;
-        transform: rotate(45deg);
-        background-color: $raised;
-        left: 50%;
-        left: calc(50% - 3px);
-        top: -3px;
+      background: $offwhite;
+      color: $ground;
+      font-size: 12px;
+      line-height: 16px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity var(--fast) var(--ease),
+        transform var(--fast) var(--ease);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover .tab-caption {
+        opacity: 1;
+        transform: none;
+        transition-delay: 400ms;
       }
     }
 
+    // keep the last one inside narrow screens
+    &:last-child .tab-caption {
+      right: 0;
+    }
+
+    &:focus-visible .tab-caption {
+      opacity: 1;
+      transform: none;
+    }
+
     &.active {
-      background: $active;
+      background-color: $active;
+
+      .tab-caption {
+        display: none;
+      }
     }
 
     &:hover,
@@ -361,27 +343,25 @@
   align-items: stretch;
   justify-content: flex-start;
   width: 400px;
-  top: 72px;
+  top: 80px;
   left: 16px;
   padding: 24px;
-  border: 1px solid $line;
-  border-radius: $radius;
+  border-radius: $radius-outer;
   box-sizing: border-box;
   background: $panel;
   color: $offwhite;
   position: fixed;
-  transition: 0.2s ease;
-  max-height: calc(100vh - #{$timeline-height} - 88px);
-  box-shadow: $shadow;
+  max-height: calc(100dvh - #{$timeline-height} - 96px);
+  box-shadow: 0 0 0 1px $line, $shadow;
   z-index: 20;
 
   @media screen and (max-width: 600px) {
     left: 8px;
     right: 8px;
     width: auto;
-    top: 64px;
+    top: calc(72px + env(safe-area-inset-top));
     padding: 16px;
-    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 80px);
   }
 
   .sticky-header {
@@ -418,7 +398,7 @@
   .panel-header {
     position: absolute;
     display: inline-block;
-    width: 32px;
+    width: 44px;
     height: 48px;
     box-sizing: border-box;
     top: 16px;
@@ -426,9 +406,8 @@
     border: 1px solid $line;
     border-left: 0;
     border-radius: 0 $radius $radius 0;
-    background: $panel;
     padding: 0;
-    cursor: pointer;
+    @include control($panel);
 
     .caret {
       position: relative;
@@ -480,14 +459,13 @@
     height: calc(100% - 310px);
   }
 
-  transition: opacity 0.3s ease, margin 0.3s ease, left 0s linear 0s;
+  transition: opacity var(--base) var(--ease), transform var(--base) var(--ease),
+    visibility 0s;
   &.folded {
-    transition: opacity 0.3s ease, margin 0.3s ease, left 0s linear 1s;
+    transition-delay: 0s, 0s, var(--base);
+    visibility: hidden;
     opacity: 0;
-    margin-top: 20px;
-    left: -110%;
-    right: auto;
-    max-width: 100vw;
+    transform: translateY(-16px);
 
     ul {
       height: 0;
@@ -526,52 +504,55 @@
   }
 
   .item {
-    width: 100%;
-    background: none;
-    font-size: 1rem;
-    padding: 3px 0;
-    margin: 0 0 3px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: $radius;
+    @include control;
+    color: $offwhite;
 
-    &:hover {
-      opacity: 0.8;
+    &:active {
+      transform: none;
+    }
+
+    label {
+      flex: 1;
+      padding: 8px 0;
+      font-size: 16px;
+      line-height: 24px;
       cursor: pointer;
     }
 
-    button,
-    label {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
     button {
-      aspect-ratio: 1 / 1;
-      border: 1px transparent;
+      flex: none;
+      padding: 0;
+      margin-right: 12px;
+      border: 0;
+      border-radius: 4px;
       background: none;
-      color: $offwhite;
-      outline: none;
-      transition: 0.2s ease;
-      text-align: left;
-      padding: 4px;
-      margin-right: 3px;
+      cursor: pointer;
 
-      .border {
-        width: 16px;
-        height: 16px;
-        background: none;
+      .checkbox {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
         box-sizing: border-box;
-        position: relative;
+        border-radius: 4px;
+        transition: background-color var(--fast) var(--ease),
+          border-color var(--fast) var(--ease);
 
-        .checkbox {
-          display: inline-block;
-          width: 12px;
-          height: 12px;
-          border: 1px solid $offwhite;
-          box-sizing: border-box;
-          background: none;
-          position: absolute;
-          top: 2px;
-          left: 2px;
-          background: none;
+        &::after {
+          content: "";
+          width: 4px;
+          height: 10px;
+          margin-top: -2px;
+          border: solid $ground;
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg) scale(0);
+          transition: transform var(--base) var(--ease);
         }
       }
     }
@@ -586,10 +567,8 @@
       overflow: hidden;
     }
 
-    &.active {
-      .checkbox {
-        background: $accent;
-      }
+    &.active .checkbox::after {
+      transform: rotate(45deg) scale(1);
     }
   }
 
@@ -673,36 +652,36 @@
 */
 #made-with {
   position: fixed;
-  top: 72px;
-  left: 16px;
-  text-align: left;
+  z-index: $timeline;
+  bottom: 16px;
+  right: 64px;
   font-size: 12px;
   line-height: 16px;
   color: $midwhite;
-  text-shadow: 0 0 4px $ground;
+
+  a {
+    color: $accent;
+    text-decoration: underline;
+  }
+
+  @media screen and (max-width: 1040px) {
+    bottom: auto;
+    right: auto;
+    top: 80px;
+    left: 16px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: fade($ground, 0.8);
+
+    // An open card leaves little map to see
+    body:has(.card-stack:not(.folded)) & {
+      visibility: hidden;
+    }
+  }
+
   @media screen and (max-width: 600px) {
-    top: 64px;
+    top: calc(72px + env(safe-area-inset-top));
     left: 8px;
+    max-width: calc(100vw - 104px);
   }
 }
-
-// @media (max-height: 678px) {
-//   .toolbar-wrapper {
-//     .toolbar-tab {
-//       height: 60px;
-//       padding: 0;
-
-//       &:hover {
-//         .tab-caption {
-//           transition: 0.2s ease;
-//           opacity: 1;
-//         }
-//       }
-//     }
-//     .toolbar .bottom-actions {
-//       .action-button {
-//         margin-top: 5px;
-//       }
-//     }
-//   }
-// }

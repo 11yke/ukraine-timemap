@@ -8,7 +8,7 @@ import {
   zipColorsToPercentages,
 } from "../../../../common/utilities";
 
-const HIGHLIGHT_COLOR = "#ff6b5c";
+const HIGHLIGHT_COLOR = "var(--alert)";
 
 function MapEvents({
   getCategoryColor,

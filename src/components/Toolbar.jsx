@@ -23,6 +23,8 @@ import {
   getFilterIdx,
 } from "../common/utilities";
 import { ToolbarButton } from "./controls/atoms/ToolbarButton";
+import { ThemeToggle } from "./controls/ThemeToggle";
+import logo from "../assets/bellingcat-logo.png";
 import { FullscreenToggle } from "./controls/FullScreenToggle";
 import DownloadPanel from "./controls/DownloadPanel";
 
@@ -300,12 +302,12 @@ class Toolbar extends Component {
 
     return (
       <div className="toolbar">
-        <button
-          className="toolbar-header"
-          onClick={this.props.methods.onTitle}
-        >
-          <p>{title}</p>
-        </button>
+        <a className="toolbar-logo" href="https://bellingcat.com">
+          <img src={logo} alt="Bellingcat" />
+        </a>
+        <h1 className="toolbar-title">
+          <button onClick={this.props.methods.onTitle}>{title}</button>
+        </h1>
         <div className="toolbar-tabs">
           <TabList>
             {narrativesExist
@@ -342,6 +344,11 @@ class Toolbar extends Component {
             {features.USE_FULLSCREEN && (
               <FullscreenToggle language={this.props.language} />
             )}
+            <ThemeToggle
+              theme={this.props.theme}
+              language={this.props.language}
+              onChange={this.props.actions.setTheme}
+            />
           </TabList>
         </div>
         <BottomActions
@@ -362,8 +369,7 @@ class Toolbar extends Component {
         <div id="made-with">
           Made with{" "}
           <a href="https://github.com/forensic-architecture/timemap">TimeMap</a>
-          <br />
-          Free software from{" "}
+          , free software from{" "}
           <a href="https://forensic-architecture.org">Forensic Architecture</a>
         </div>
       </div>
@@ -405,6 +411,7 @@ function mapStateToProps(state) {
     coloringSet: state.app.associations.coloringSet,
     maxNumOfColors: state.ui.coloring.maxNumOfColors,
     filterColors: state.ui.coloring.colors,
+    theme: state.ui.theme,
     eventRadius: state.ui.eventRadius,
     features: selectors.getFeatures(state),
   };

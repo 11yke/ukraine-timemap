@@ -14,7 +14,7 @@ a {
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.85);
   &.opaque {
-    background-color: black;
+    background-color: $ground;
   }
   z-index: 20;
 }
@@ -64,7 +64,7 @@ $overlay-bg: rgba(239, 239, 239, 0.9);
       &:hover {
         text-decoration: none;
         cursor: pointer;
-        color: white;
+        color: $offwhite;
       }
     }
   }
@@ -367,7 +367,7 @@ $overlay-bg: rgba(239, 239, 239, 0.9);
 
 // full-screen overloads
 .mo-overlay.full-screen {
-  background-color: black;
+  background-color: $ground;
   .mo-container {
     background-color: transparent;
   }

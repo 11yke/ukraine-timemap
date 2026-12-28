@@ -310,7 +310,7 @@ export function typeForPath(path) {
     case /\.(pdf)$/.test(path):
       type = "Document";
       break;
-    case /.+(twitter\.com).+/.test(path):
+    case /\/\/(\w+\.)?(twitter|x)\.com\/.+/.test(path):
       type = "Tweet";
       break;
     case /.+(t\.me).+/.test(path):

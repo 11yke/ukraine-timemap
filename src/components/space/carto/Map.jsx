@@ -32,6 +32,8 @@ import {
   findLabelSpot,
 } from "../../../common/utilities";
 
+// Space the dotted ring takes around a selected event
+const SELECTED_RING = 6;
 const DEFAULT_TILE_ATTRIBUTION =
   "Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community";
 
@@ -120,16 +122,12 @@ class Map extends Component {
           );
           // On phones the card covers the lower part of the screen
           if (window.innerWidth <= 600) center.y += window.innerHeight * 0.3;
-          this.map.setView(
-            this.map.unproject(center, zoom),
-            zoom,
-            {
-              animate: true,
-              pan: {
-                duration: 0.7,
-              },
-            }
-          );
+          this.map.setView(this.map.unproject(center, zoom), zoom, {
+            animate: true,
+            pan: {
+              duration: 0.7,
+            },
+          });
         }
       }
     }
@@ -144,9 +142,6 @@ class Map extends Component {
     }
 
     const { tile: url, tiles, isUsingSatellite } = this.props.ui;
-    this.map.getPane("tilePane").style.filter =
-      (!isUsingSatellite && tiles.filter) || "";
-
     this.map.attributionControl.removeAttribution(this.tileAttribution);
     this.tileAttribution =
       (!isUsingSatellite && tiles.attribution) || DEFAULT_TILE_ATTRIBUTION;
@@ -183,9 +178,18 @@ class Map extends Component {
           textContent: localName,
         })
       );
-      const icon = L.divIcon({ className: "place-label", html, iconSize: null });
-      const options = { icon, pane: "places", interactive: false };
-      return { zoom, marker: L.marker(position, options) };
+      const icon = L.divIcon({
+        className: "place-label",
+        html,
+        iconSize: null,
+      });
+      const marker = L.marker(position, {
+        icon,
+        pane: "places",
+        interactive: false,
+        keyboard: false, // names are no buttons
+      });
+      return { zoom, marker };
     });
     this.updatePlaceLabels();
   }
@@ -208,7 +212,8 @@ class Map extends Component {
       const radius = properties.cluster
         ? calcClusterSize(properties.point_count, totalPoints)
         : this.props.ui.eventRadius;
-      return [x - radius, y - radius, x + radius, y + radius];
+      const reach = radius + SELECTED_RING;
+      return [x - reach, y - reach, x + reach, y + reach];
     });
 
     this.placeLabels.forEach(({ zoom: minZoom, marker }) => {
@@ -628,7 +633,9 @@ class Map extends Component {
     const classes =
       (this.props.app.narrative
         ? "map-wrapper narrative-mode"
-        : "map-wrapper") + (checkMobile ? " mobile" : "");
+        : "map-wrapper") +
+      (checkMobile ? " mobile" : "") +
+      (this.props.ui.isUsingSatellite ? " using-satellite" : "");
     const innerMap = this.map ? (
       <>
         {this.renderTiles()}

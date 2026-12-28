@@ -55,16 +55,16 @@
   }
 
   .site-label {
-    background: rgba($black, 0.6);
-    color: #fff;
+    background: fade($black, 0.6);
+    color: $offwhite;
     padding: 5px;
     font-weight: 500;
     font-size: 11px;
-    border: rgba($black, 0.6);
+    border: fade($black, 0.6);
     letter-spacing: 0.05em;
 
     &::before {
-      border-top-color: rgba($black, 0.6);
+      border-top-color: fade($black, 0.6);
     }
   }
 
@@ -136,7 +136,7 @@
   background: $black;
 
   .leaflet-popup-content {
-    color: white;
+    color: $offwhite;
     margin: 0;
     padding: 3px 5px;
 
@@ -185,7 +185,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  background: rgba($ground, 0.8);
+  background: fade($ground, 0.8);
   color: $midwhite;
 
   a {
@@ -194,6 +194,14 @@
 
   @media screen and (max-width: 1040px) {
     margin-right: 72px;
+  }
+}
+
+.leaflet-tile-pane {
+  filter: var(--map-filter);
+
+  .using-satellite & {
+    filter: none;
   }
 }
 
@@ -258,13 +266,29 @@
   }
 }
 
-.cluster-core {
-  pointer-events: all;
-  fill: $ground;
+.cluster-event {
+  cursor: pointer;
+
+  > * {
+    transition: transform var(--base) var(--ease), fill var(--fast) var(--ease);
+  }
+
+  &:hover > * {
+    transform: scale(1.12);
+  }
+
+  &:active > * {
+    transform: scale(0.96);
+  }
 }
 
-.cluster-event:hover .cluster-core {
-  fill: $active;
+.cluster-core {
+  pointer-events: all;
+  fill: $panel;
+
+  .cluster-event:hover & {
+    fill: $active;
+  }
 }
 
 .cluster-count {

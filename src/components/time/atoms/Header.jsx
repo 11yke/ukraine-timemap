@@ -1,8 +1,8 @@
-import { makeNiceDate } from "../../../common/utilities";
+import { timeFormat } from "d3";
 
 const TimelineHeader = ({ title, from, to, onClick, hideInfo, resetTest, resetClick, isFolded, toggleLabel }) => {
-  const d0 = from && makeNiceDate(from);
-  const d1 = to && makeNiceDate(to);
+  const d0 = from && timeFormat("%-d %b %Y")(from);
+  const d1 = to && timeFormat("%-d %b %Y")(to);
   return (
     <div className="timeline-header">
       <div className="timeline-toggle">
@@ -17,7 +17,7 @@ const TimelineHeader = ({ title, from, to, onClick, hideInfo, resetTest, resetCl
       <div className={`timeline-info ${hideInfo ? "hidden" : ""}`}>
         <p dangerouslySetInnerHTML={{ __html: title }} />
         <p>
-          {d0} - {d1}
+          {d0} – {d1}
           <button className="reset-button" onClick={() => resetClick()}>
             {resetTest}
           </button>

@@ -1,20 +1,11 @@
-const TimelineHandles = ({ dims, onMoveTime, backward }) => {
-  if (backward === true) {
-    return (
-      <div className="timeline-handle" onClick={() => onMoveTime("backwards")}>
-        <span className="timeline-handle__triangle"></span>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="timeline-handle right"
-      onClick={() => onMoveTime("forward")}
-    >
-      <span className="timeline-handle__triangle"></span>
-    </div>
-  );
-};
+const TimelineHandles = ({ onMoveTime, backward, label }) => (
+  <button
+    className={`timeline-handle ${backward ? "" : "right"}`}
+    aria-label={label}
+    onClick={() => onMoveTime(backward ? "backwards" : "forward")}
+  >
+    <span className="timeline-handle__triangle" />
+  </button>
+);
 
 export default TimelineHandles;

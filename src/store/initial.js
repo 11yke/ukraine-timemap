@@ -1,3 +1,4 @@
+import { getPreferredTheme } from "../common/theme";
 import { mergeDeepLeft } from "ramda";
 
 import global, { colors } from "../common/global";
@@ -157,6 +158,7 @@ const initial = {
    *   as well as dom elements to attach SVG
    */
   ui: {
+    theme: getPreferredTheme(),
     tiles: {
       current: "openstreetmap", // ['openstreetmap', 'streets', 'satellite']
       default: "openstreetmap", // ['openstreetmap', 'streets', 'satellite']

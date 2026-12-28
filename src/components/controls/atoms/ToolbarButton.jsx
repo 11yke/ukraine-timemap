@@ -3,7 +3,7 @@ export function ToolbarButton({ isActive, iconKey, onClick, label }) {
     <button
       className={isActive ? "toolbar-tab active" : "toolbar-tab"}
       aria-label={label}
-      aria-pressed={!!isActive}
+      aria-pressed={isActive}
       onClick={onClick}
     >
       <i className="material-icons" aria-hidden="true">

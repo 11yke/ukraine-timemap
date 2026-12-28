@@ -1,6 +1,5 @@
+import { useEffect, useRef } from "react";
 import { marked } from "marked";
-
-const fontSize = 16;
 
 const Popup = ({
   content = [],
@@ -8,42 +7,59 @@ const Popup = ({
   isOpen = true,
   onClose,
   title,
-  theme = "light",
   action,
   children,
-}) => (
-  <div>
-    <div
-      className={`infopopup__bg ${isOpen ? "" : "hidden"}`}
-      onClick={onClose}
-    ></div>
-    <div
-      className={`infopopup ${isOpen ? "" : "hidden"} ${
-        theme === "dark" ? "dark" : "light"
-      }`}
-      style={{ ...styles, fontSize }}
+}) => {
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      // Start reading at the top instead of at the first link or button
+      dialog.focus();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="infopopup"
+      style={styles}
+      tabIndex={-1}
+      aria-label={title}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        // the dialog itself is only hit outside of its content
+        if (event.target === dialogRef.current) onClose();
+      }}
     >
-      <div className="legend-header">
+      <div className="infopopup-content">
         <button
           onClick={onClose}
-          className="side-menu-burg over-white is-active"
+          className="side-menu-burg is-active"
           aria-label="Close"
-        >
-          <span />
-        </button>
+        />
         <h2>{title}</h2>
+        {content.map((t, idx) => (
+          <div key={idx} dangerouslySetInnerHTML={{ __html: marked(t) }} />
+        ))}
+        {children}
       </div>
-      {content.map((t, idx) => (
-        <div key={idx} dangerouslySetInnerHTML={{ __html: marked(t) }} />
-      ))}
-      {children}
       {action && (
-        <button className="popup-action" onClick={onClose}>
-          {action}
-        </button>
+        <div className="popup-footer">
+          <button className="popup-action" onClick={onClose}>
+            {action}
+          </button>
+        </div>
       )}
-    </div>
-  </div>
-);
+    </dialog>
+  );
+};
 
 export default Popup;

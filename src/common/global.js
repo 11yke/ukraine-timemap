@@ -1,5 +1,5 @@
 export const colors = {
-  fa_red: "#f0b43c",
+  fa_red: "var(--signal)",
   yellow: "#ffd800",
   black: "#000",
   white: "#fff",

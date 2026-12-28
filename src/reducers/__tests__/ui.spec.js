@@ -1,4 +1,4 @@
-import { toggleTileOverlay } from "../../actions";
+import { setTheme, toggleTileOverlay } from "../../actions";
 import initial from "../../store/initial";
 import ui from "../ui";
 import config from "../../../config";
@@ -20,5 +20,9 @@ describe("UI reducer", () => {
     );
     expect(result.tiles.current).toBeUndefined();
     expect(result.tiles.default).toEqual("some default");
+  });
+
+  it("can change the theme", () => {
+    expect(ui(initial.ui, setTheme("dim")).theme).toEqual("dim");
   });
 });

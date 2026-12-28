@@ -29,7 +29,7 @@
   cursor: pointer;
 
   &:hover {
-    background: lighten($offwhite, 5%);
+    background: $midwhite;
     transition: background-color 0.4s;
   }
 
