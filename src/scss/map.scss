@@ -15,7 +15,11 @@
 }
 
 .map-wrapper {
-  position: fixed;
+  // not fixed: Safari on iPhone would colour the strip behind the clock after the
+  // map, and keep that colour when the theme changes
+  position: absolute;
+  // keeps the layers of the map below the controls
+  isolation: isolate;
   top: 0px;
   bottom: 0px;
   left: 0;

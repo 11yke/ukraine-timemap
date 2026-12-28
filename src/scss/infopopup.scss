@@ -14,7 +14,9 @@
   color: $offwhite;
   font-size: 16px;
   line-height: 24px;
-  box-shadow: 0 0 0 1px $line, $shadow;
+  // Dims the page. As a backdrop, Safari on iPhone would copy the dark colour to
+  // the strip behind the clock and leave it there after the intro is closed
+  box-shadow: 0 0 0 1px $line, $shadow, 0 0 0 100vmax rgba(0, 0, 0, 0.64);
   animation: rise var(--base) var(--ease);
 
   &:focus {
@@ -22,8 +24,7 @@
   }
 
   &::backdrop {
-    background: rgba(0, 0, 0, 0.64);
-    animation: appear var(--base) var(--ease);
+    background: none;
   }
 
   a {
